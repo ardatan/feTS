@@ -13,19 +13,17 @@ jobs:
       - name: Point fets.dev at GitHub Pages
         env:
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.error, urllib.request
 
           token = os.environ["CF_API_TOKEN"]
-          zone = os.environ["CF_ZONE_ID"]
-          base = f"https://api.cloudflare.com/client/v4/zones/{zone}"
+          api = "https://api.cloudflare.com/client/v4"
 
           def call(method, path, body=None):
               data = None if body is None else json.dumps(body).encode()
               req = urllib.request.Request(
-                  base + path,
+                  api + path,
                   data=data,
                   method=method,
                   headers={
@@ -43,15 +41,17 @@ jobs:
                   raise SystemExit(f"{method} {path} failed: {payload.get('errors')}")
               return payload
 
-          zone_info = call("GET", "")["result"]
-          print(f"zone={zone_info.get('name')} status={zone_info.get('status')}")
-          if zone_info.get("name") != "fets.dev":
-              raise SystemExit("refusing to edit a zone that is not fets.dev")
+          zones = call("GET", "/zones?name=fets.dev")["result"]
+          if len(zones) != 1 or zones[0]["name"] != "fets.dev":
+              raise SystemExit(f"expected exactly one fets.dev zone, found {len(zones)}")
+          zone_id = zones[0]["id"]
+          print(f"zone=fets.dev status={zones[0].get('status')}")
+          zone = f"/zones/{zone_id}"
 
           records = []
           page = 1
           while True:
-              payload = call("GET", f"/dns_records?per_page=100&page={page}")
+              payload = call("GET", f"{zone}/dns_records?per_page=100&page={page}")
               records.extend(payload["result"])
               if page >= payload["result_info"]["total_pages"]:
                   break
@@ -70,7 +70,7 @@ jobs:
               and record["type"] in ("A", "AAAA", "CNAME")
           ]
           for record in remove:
-              call("DELETE", f"/dns_records/{record['id']}")
+              call("DELETE", f"{zone}/dns_records/{record['id']}")
               print("deleted", label(record))
 
           create = [
@@ -93,6 +93,6 @@ jobs:
               {"type": "CNAME", "name": "www", "content": "ardatan.github.io", "ttl": 1, "proxied": False}
           ]
           for body in create:
-              created = call("POST", "/dns_records", body)["result"]
+              created = call("POST", f"{zone}/dns_records", body)["result"]
               print("created", label(created))
           PY
