@@ -31,24 +31,59 @@ jobs:
       - name: Build website
         env:
           SITE_URL: https://fets.dev
+          NEXT_BASE_PATH:
+            ${{ github.event_name == 'pull_request' && format('/pr-preview/pr-{0}',
+            github.event.pull_request.number) || '' }}
         run: cd website && npm run build
-      - name: Upload Pages artifact
-        if: github.event_name == 'push'
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      - name: Upload website build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
+          name: website
           path: website/out
 
   deploy:
-    if: github.event_name == 'push'
     needs: build
+    if:
+      github.event_name == 'push' || (github.event.pull_request.head.repo.full_name ==
+      github.repository && github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: website-gh-pages
+      cancel-in-progress: false
     steps:
+      - name: Download website build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: website
+          path: website-out
       - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./website-out
+          destination_dir:
+            ${{ github.event_name == 'pull_request' && format('pr-preview/pr-{0}',
+            github.event.pull_request.number) || '' }}
+          keep_files: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+      - name: Comment preview URL
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const marker = '<!-- website-preview -->';
+            const body = `${marker}\nWebsite preview: https://fets.dev/pr-preview/pr-${context.issue.number}/`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const { data: comments } = await github.rest.issues.listComments({ owner, repo, issue_number });
+            const existing = comments.find((comment) => comment.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
