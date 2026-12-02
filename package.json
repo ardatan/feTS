@@ -32,7 +32,7 @@
     "version": "changeset version"
   },
   "dependencies": {
-    "uWebSockets.js": "https://github.com/uNetworking/uWebSockets.js.git#v20.71.0"
+    "uWebSockets.js": "https://github.com/uNetworking/uWebSockets.js.git#v20.72.0"
   },
   "devDependencies": {
     "@babel/core": "7.29.16",

@@ -12,6 +12,6 @@
     "ts-node": "10.9.2",
     "ts-node-dev": "2.0.0",
     "typescript": "^7.0.0",
-    "uWebSockets.js": "https://github.com/uNetworking/uWebSockets.js.git#v20.71.0"
+    "uWebSockets.js": "https://github.com/uNetworking/uWebSockets.js.git#v20.72.0"
   }
 }
