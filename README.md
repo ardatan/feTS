@@ -35,16 +35,16 @@ forward.
 ## Contributing
 
 If this is your first time contributing to this project, please do read our
-[Contributor Workflow Guide](https://github.com/the-guild-org/Stack/blob/master/CONTRIBUTING.md)
-before you get started off.
+[Contributing Guide](https://github.com/ardatan/fets/blob/master/CONTRIBUTING.md) before you get
+started.
 
 Feel free to open issues and pull requests. We're always welcome support from the community.
 
 ## Code of Conduct
 
 Help us keep feTS open and inclusive. Please read and follow our
-[Code of Conduct](https://github.com/the-guild-org/Stack/blob/master/CODE_OF_CONDUCT.md) as adopted
-from [Contributor Covenant](https://www.contributor-covenant.org/).
+[Code of Conduct](https://github.com/ardatan/fets/blob/master/CODE_OF_CONDUCT.md), which is adapted
+from the [Contributor Covenant](https://www.contributor-covenant.org/).
 
 ## License
 

@@ -53,8 +53,8 @@ reproduce. Please also list any relevant details for your test configuration
 ## Checklist:
 
 - [ ] I have followed the
-      [CONTRIBUTING](https://github.com/the-guild-org/Stack/blob/master/CONTRIBUTING.md) doc and the
-      style guidelines of this project
+      [CONTRIBUTING](https://github.com/ardatan/fets/blob/master/CONTRIBUTING.md) doc and the style
+      guidelines of this project
 - [ ] I have performed a self-review of my own code
 - [ ] I have commented my code, particularly in hard-to-understand areas
 - [ ] I have made corresponding changes to the documentation
