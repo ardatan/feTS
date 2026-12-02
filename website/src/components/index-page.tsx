@@ -68,7 +68,7 @@ export function IndexPage(): ReactElement {
                 GitHub
               </Anchor>
               <Anchor href="https://github.com/sponsors/ardatan" className={clsx(classes.btn)}>
-                Sponsor feTS
+                ❤️ Sponsor feTS
               </Anchor>
             </div>
           </div>
