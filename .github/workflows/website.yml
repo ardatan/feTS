@@ -7,42 +7,48 @@ on:
   pull_request:
     branches:
       - master
-permissions: write-all
+
+permissions:
+  contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-website-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deployment:
+  build:
     runs-on: ubuntu-latest
-    # Skip for forks, dependabot PRs and the release PR
-    if:
-      github.event.pull_request.head.repo.full_name == github.repository || github.event_name ==
-      'push' && github.event.pull_request.head.repo.fork != true && github.actor !=
-      'dependabot[bot]'
     steps:
-      - name: checkout
+      - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 0
-
-      - uses: the-guild-org/shared-config/setup@v1
-        name: setup env
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .node-version
-
-      - uses: the-guild-org/shared-config/website-cf@v1
-        name: build and deploy website
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build website
         env:
-          NEXT_BASE_PATH: ${{ github.ref == 'refs/heads/master' && '' || '' }}
-          SITE_URL: ${{ github.ref == 'refs/heads/master' && 'https://fets.dev' || '' }}
+          SITE_URL: https://fets.dev
+        run: cd website && npm run build
+      - name: Upload Pages artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          cloudflareApiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          cloudflareAccountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
-          projectName: fets
-          prId: ${{ github.event.pull_request.number }}
-          websiteDirectory: ./
-          buildScript: cd website && npm run build
-          artifactDir: website/out
+          path: website/out
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
