@@ -1,0 +1,38 @@
+name: website preview cleanup
+
+on:
+  pull_request:
+    branches:
+      - master
+    types:
+      - closed
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if:
+      github.event.pull_request.head.repo.full_name == github.repository && github.actor !=
+      'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout gh-pages
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+      - name: Remove preview
+        run: |
+          preview_dir="pr-preview/pr-${{ github.event.pull_request.number }}"
+          if [ ! -d "$preview_dir" ]; then
+            echo "No preview at $preview_dir"
+            exit 0
+          fi
+          git rm -rf "$preview_dir"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Remove preview for PR #${{ github.event.pull_request.number }}"
+          git push origin gh-pages
