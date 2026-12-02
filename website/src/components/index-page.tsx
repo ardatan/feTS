@@ -42,7 +42,7 @@ export function IndexPage(): ReactElement {
       <div
         className={clsx(
           classes.font,
-          'to-secondary-100 from-primary/10 dark:to-secondary-600 flex items-center bg-gradient-to-r py-14 lg:min-h-[calc(100vh-64px-68px)] lg:py-24',
+          'to-secondary-100 from-primary/10 dark:to-secondary-600 flex items-center bg-gradient-to-r py-14 lg:min-h-[calc(75vh-64px-68px)] lg:py-24',
         )}
       >
         <div className="container grid gap-20 max-lg:px-8 lg:grid-cols-2">
