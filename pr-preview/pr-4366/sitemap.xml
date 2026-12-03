@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url><loc>https://fets.dev</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/client/client-configuration</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/client/error-handling</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/client/inferring-schema-types</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/client/plugins</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/client/quick-start</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/client/request-params</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/comparison</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/cookies</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/cors</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/error-handling</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/openapi</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/plugins</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/programmatic-schemas</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/quick-start</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/router-composition</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/testing</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/type-safety-and-validation</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/openapi/fets</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/aws-lambda</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/azure-functions</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/bun</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/cloudflare-workers</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/deno</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/fastify</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/gcp</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/nextjs</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/node-http</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://fets.dev/server/integrations/uwebsockets</loc><lastmod>2026-12-03T00:47:23.930Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+</urlset>
