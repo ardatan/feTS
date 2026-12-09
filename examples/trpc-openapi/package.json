@@ -13,7 +13,7 @@
     "fets": "^0.8.14",
     "jsonwebtoken": "^9.0.3",
     "next": "^16.1.6",
-    "nextjs-cors": "^2.1.2",
+    "nextjs-cors": "^3.0.3",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "swagger-ui-react": "^5.35.0",
