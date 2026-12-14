@@ -7,7 +7,7 @@
     "start": "ts-node-dev index.ts"
   },
   "dependencies": {
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "fets": "0.8.14",
     "ts-node": "10.9.2",
     "ts-node-dev": "2.0.0",
@@ -15,6 +15,6 @@
   },
   "devDependencies": {
     "@types/js-yaml": "4.0.9",
-    "js-yaml": "5.5.0"
+    "js-yaml": "5.6.0"
   }
 }
