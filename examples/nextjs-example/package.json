@@ -9,8 +9,8 @@
     "start": "next start"
   },
   "dependencies": {
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "fets": "0.8.14",
     "next": "16.5.0",

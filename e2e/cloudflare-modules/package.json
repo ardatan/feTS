@@ -13,8 +13,8 @@
   "devDependencies": {
     "@pulumi/cloudflare": "6.25.0",
     "@pulumi/pulumi": "^3.255.0",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "7.0.2",
-    "wrangler": "4.171.0"
+    "wrangler": "4.173.1"
   }
 }
