@@ -35,7 +35,7 @@
     "postcss-lightningcss": "1.1.2",
     "sharp": "0.35.6",
     "tailwindcss": "3.4.19",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "webpack": "5.113.0"
   },
   "overrides": {
