@@ -35,9 +35,9 @@
     "uWebSockets.js": "https://github.com/uNetworking/uWebSockets.js.git#v20.72.0"
   },
   "devDependencies": {
-    "@babel/core": "8.1.5",
+    "@babel/core": "8.1.8",
     "@babel/preset-env": "8.1.5",
-    "@babel/preset-typescript": "8.1.5",
+    "@babel/preset-typescript": "8.1.8",
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.2.0",
     "@eslint/js": "^10.0.1",
