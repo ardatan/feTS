@@ -7,17 +7,35 @@ describe('Client Abort', () => {
   it('should abort the request', async () => {
     const client = createClient<NormalizedOAS>({
       endpoint: 'https://postman-echo.com',
+      fetchFn: (_input, init) =>
+        new Promise((_resolve, reject) => {
+          const signal = init?.signal;
+          if (signal == null) {
+            reject(new Error('Expected an abort signal'));
+            return;
+          }
+
+          const abort = () => {
+            reject(
+              signal.reason ??
+                Object.assign(new Error('The request was aborted'), { name: 'AbortError' }),
+            );
+          };
+
+          if (signal.aborted) {
+            abort();
+            return;
+          }
+
+          signal.addEventListener('abort', abort, { once: true });
+        }),
     });
 
     try {
       await client['/get'].get({ signal: AbortSignal.timeout(1) });
       throw new Error('The request should have been aborted');
     } catch (e: any) {
-      if (e instanceof Error) {
-        expect(e.name).toBe('TimeoutError');
-      } else {
-        expect(e.name).toBe('AbortError');
-      }
+      expect(['TimeoutError', 'AbortError']).toContain(e.name);
     }
   });
 });

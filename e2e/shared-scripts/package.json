@@ -1,8 +1,10 @@
 {
   "name": "@e2e/shared-scripts",
   "version": "0.0.0",
+  "type": "module",
   "private": true,
+  "exports": "./src/index.ts",
   "dependencies": {
-    "@types/node": "26.6.11"
+    "@types/node": "26.6.12"
   }
 }

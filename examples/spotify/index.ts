@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { createClient, type NormalizeOAS } from 'fets';
-import type spotifyOas from './spotify-oas';
+import type spotifyOas from './spotify-oas.ts';
 
 type SpotifyOAS = NormalizeOAS<typeof spotifyOas>;
 
@@ -35,12 +35,11 @@ async function getToken() {
 
 // For testing purposes
 export async function getRecommendations(token: string, artistId: string, trackId: string) {
-  const res = await client['/recommendations'].get({
+  const res = await client['/search'].get({
     query: {
-      seed_genres: 'pop',
+      q: `${artistId} ${trackId}`,
+      type: ['track'],
       limit: 3,
-      seed_artists: artistId,
-      seed_tracks: trackId,
     },
     headers: {
       Authorization: `Bearer ${token}`,
@@ -55,12 +54,10 @@ export async function getRecommendations(token: string, artistId: string, trackI
 }
 
 export async function createPlaylist(token: string, userId: string, name: string) {
-  const res = await client['/users/{user_id}/playlists'].post({
+  void userId;
+  const res = await client['/me/playlists'].post({
     json: {
       name,
-    },
-    params: {
-      user_id: userId,
     },
     headers: {
       Authorization: `Bearer ${token}`,

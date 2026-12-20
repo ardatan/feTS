@@ -1,16 +1,12 @@
 import { join } from 'path';
-import {
-  assertDeployedEndpoint,
-  DeploymentConfiguration,
-  env,
-  execPromise,
-} from '@e2e/shared-scripts';
-import { version } from '@pulumi/azure-native/package.json';
-import * as resources from '@pulumi/azure-native/resources';
-import * as storage from '@pulumi/azure-native/storage';
-import * as web from '@pulumi/azure-native/web';
+import { assertDeployedEndpoint, env, execPromise } from '@e2e/shared-scripts';
+import type { DeploymentConfiguration } from '@e2e/shared-scripts';
+import azureNativePackage from '@pulumi/azure-native/package.json' with { type: 'json' };
+import * as resources from '@pulumi/azure-native/resources/index.js';
+import * as storage from '@pulumi/azure-native/storage/index.js';
+import * as web from '@pulumi/azure-native/web/index.js';
 import * as pulumi from '@pulumi/pulumi';
-import { Stack } from '@pulumi/pulumi/automation';
+import type { Stack } from '@pulumi/pulumi/automation/index.js';
 
 export function getConnectionString(
   resourceGroupName: pulumi.Input<string>,
@@ -58,12 +54,12 @@ export function createAzureFunctionDeployment(): DeploymentConfiguration<{
     prerequisites: async (stack: Stack) => {
       console.info('\t\tℹ️ Installing Azure-Native plugin...');
       // Intall Pulumi Azure Plugin
-      await stack.workspace.installPlugin('azure-native', version, 'resource');
+      await stack.workspace.installPlugin('azure-native', azureNativePackage.version, 'resource');
 
       // Build and bundle the worker
       console.info('\t\tℹ️ Bundling the Azure Function....');
       await execPromise('npm run build', {
-        cwd: join(__dirname, '..'),
+        cwd: join(import.meta.dirname, '..'),
       });
     },
     config: async (stack: Stack) => {
@@ -115,7 +111,7 @@ export function createAzureFunctionDeployment(): DeploymentConfiguration<{
           resourceGroupName: resourceGroup.name,
           accountName: storageAccount.name,
           containerName: codeContainer.name,
-          source: new pulumi.asset.FileArchive(join(__dirname, '..', 'dist')),
+          source: new pulumi.asset.FileArchive(join(import.meta.dirname, '..', 'dist')),
         },
         {
           deleteBeforeReplace: true,

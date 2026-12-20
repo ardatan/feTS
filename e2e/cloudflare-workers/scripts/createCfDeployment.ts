@@ -1,15 +1,10 @@
 import { join } from 'path';
-import {
-  assertDeployedEndpoint,
-  DeploymentConfiguration,
-  env,
-  execPromise,
-  fsPromises,
-} from '@e2e/shared-scripts';
+import { assertDeployedEndpoint, env, execPromise, fsPromises } from '@e2e/shared-scripts';
+import type { DeploymentConfiguration } from '@e2e/shared-scripts';
 import * as cf from '@pulumi/cloudflare';
-import { version } from '@pulumi/cloudflare/package.json';
+import cloudflarePackage from '@pulumi/cloudflare/package.json' with { type: 'json' };
 import * as pulumi from '@pulumi/pulumi';
-import { Stack } from '@pulumi/pulumi/automation';
+import type { Stack } from '@pulumi/pulumi/automation/index.js';
 
 export function createCfDeployment(
   projectName: string,
@@ -22,12 +17,12 @@ export function createCfDeployment(
     prerequisites: async (stack: Stack) => {
       console.info('\t\tℹ️ Installing Pulumi CF plugin...');
       // Intall Pulumi CF Plugin
-      await stack.workspace.installPlugin('cloudflare', version, 'resource');
+      await stack.workspace.installPlugin('cloudflare', cloudflarePackage.version, 'resource');
 
       // Build and bundle the worker
       console.info('\t\tℹ️ Bundling the CF Worker....');
       await execPromise('npm run build', {
-        cwd: join(__dirname, '..', '..', projectName),
+        cwd: join(import.meta.dirname, '..', '..', projectName),
       });
     },
     config: async (stack: Stack) => {
@@ -46,7 +41,7 @@ export function createCfDeployment(
       const workerScript = new cf.WorkersScript('worker', {
         accountId: env('CLOUDFLARE_ACCOUNT_ID'),
         content: await fsPromises.readFile(
-          join(__dirname, '..', '..', projectName, 'dist', 'index.js'),
+          join(import.meta.dirname, '..', '..', projectName, 'dist', 'index.js'),
           'utf-8',
         ),
         bodyPart: isModule ? undefined : 'index.js',

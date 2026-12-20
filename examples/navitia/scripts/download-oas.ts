@@ -9,7 +9,7 @@ async function main() {
     const jsonData = yamlLoad(yamlData);
     const jsonString = JSON.stringify(jsonData, null, 2);
     const exportedJsonString = `/* eslint-disable */ export default ${jsonString} as const;`;
-    await fsPromises.writeFile(join(__dirname, '..', 'navitia-oas.ts'), exportedJsonString);
+    await fsPromises.writeFile(join(import.meta.dirname, '..', 'navitia-oas.ts'), exportedJsonString);
   } else {
     throw new Error('No data in yaml file');
   }

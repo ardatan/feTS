@@ -8,6 +8,7 @@
     "lib": ["esnext", "es2021"],
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
+    "rewriteRelativeImportExtensions": true,
     "importHelpers": true,
     "resolveJsonModule": true,
     "sourceMap": true,

@@ -10,7 +10,7 @@ async function main() {
     const jsonData = yamlLoad(yamlData);
     const jsonString = JSON.stringify(jsonData);
     const exportedJsonString = `/* eslint-disable */ export default ${jsonString} as const;`;
-    await fsPromises.writeFile(join(__dirname, '..', 'spotify-oas.ts'), exportedJsonString);
+    await fsPromises.writeFile(join(import.meta.dirname, '..', 'spotify-oas.ts'), exportedJsonString);
   } else {
     throw new Error('No data in yaml file');
   }
