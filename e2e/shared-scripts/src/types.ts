@@ -1,5 +1,5 @@
-import { Output } from '@pulumi/pulumi';
-import { OutputValue, Stack } from '@pulumi/pulumi/automation';
+import type { Output } from '@pulumi/pulumi';
+import type { OutputValue, Stack } from '@pulumi/pulumi/automation/index.js';
 
 export type DeploymentConfiguration<TProgramOutput = any> = {
   name: string;

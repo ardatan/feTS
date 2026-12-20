@@ -1,14 +1,10 @@
 import { join } from 'path';
-import {
-  assertDeployedEndpoint,
-  DeploymentConfiguration,
-  env,
-  execPromise,
-} from '@e2e/shared-scripts';
+import { assertDeployedEndpoint, env, execPromise } from '@e2e/shared-scripts';
+import type { DeploymentConfiguration } from '@e2e/shared-scripts';
 import * as aws from '@pulumi/aws';
-import { version } from '@pulumi/aws/package.json';
+import awsPackage from '@pulumi/aws/package.json' with { type: 'json' };
 import * as pulumi from '@pulumi/pulumi';
-import { Stack } from '@pulumi/pulumi/automation';
+import type { Stack } from '@pulumi/pulumi/automation/index.js';
 
 export function createAwsLambdaDeployment(): DeploymentConfiguration<{
   functionUrl: string;
@@ -18,12 +14,12 @@ export function createAwsLambdaDeployment(): DeploymentConfiguration<{
     prerequisites: async (stack: Stack) => {
       console.info('\t\tℹ️ Installing AWS plugin...');
       // Intall Pulumi AWS Plugin
-      await stack.workspace.installPlugin('aws', version, 'resource');
+      await stack.workspace.installPlugin('aws', awsPackage.version, 'resource');
 
       // Build and bundle the worker
       console.info('\t\tℹ️ Build the AWS Lambda Function....');
       await execPromise('npm run build', {
-        cwd: join(__dirname, '..'),
+        cwd: join(import.meta.dirname, '..'),
       });
     },
     config: async (stack: Stack) => {
@@ -71,7 +67,7 @@ export function createAwsLambdaDeployment(): DeploymentConfiguration<{
           runtime: 'nodejs16.x',
           handler: 'index.handler',
           code: new pulumi.asset.AssetArchive({
-            'index.js': new pulumi.asset.FileAsset(join(__dirname, '../dist/index.js')),
+            'index.js': new pulumi.asset.FileAsset(join(import.meta.dirname, '../dist/index.js')),
           }),
         },
         { dependsOn: lambdaRolePolicy },

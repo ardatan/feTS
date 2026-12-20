@@ -1,5 +1,5 @@
 import { runTests } from '@e2e/shared-scripts';
-import { createAzureFunctionDeployment } from './createAzureFunctionDeployment';
+import { createAzureFunctionDeployment } from './createAzureFunctionDeployment.ts';
 
 runTests(createAzureFunctionDeployment())
   .then(() => {

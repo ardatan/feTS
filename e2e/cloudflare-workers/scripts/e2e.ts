@@ -1,5 +1,5 @@
 import { runTests } from '@e2e/shared-scripts';
-import { createCfDeployment } from './createCfDeployment';
+import { createCfDeployment } from './createCfDeployment.ts';
 
 runTests(createCfDeployment('cloudflare-workers'))
   .then(() => {

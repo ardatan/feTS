@@ -1,20 +1,23 @@
 {
   "name": "example-navitia",
   "version": "0.0.42",
+  "type": "module",
   "description": "An example app uses Navitia API",
   "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
-    "prepare": "tsx scripts/download-oas.ts",
-    "start": "tsx watch index.ts"
+    "prepare": "node scripts/download-oas.ts",
+    "start": "node --watch index.ts"
   },
   "dependencies": {
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "fets": "0.8.14",
-    "tsx": "^4.0.0",
     "typescript": "^7.0.0"
   },
   "devDependencies": {
     "@types/js-yaml": "4.0.9",
-    "js-yaml": "5.5.0"
+    "js-yaml": "5.6.1"
   }
 }

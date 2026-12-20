@@ -1,6 +1,13 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const websiteDir = path.dirname(fileURLToPath(import.meta.url));
+
 export default {
   plugins: {
-    'postcss-import': {},
-    tailwindcss: {},
+    './inject-tailwind-config.cjs': {},
+    '@tailwindcss/postcss': {
+      base: websiteDir,
+    },
   },
 };
