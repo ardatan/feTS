@@ -1,5 +1,18 @@
 # fets
 
+## 0.8.15
+
+### Patch Changes
+
+- [#4400](https://github.com/ardatan/feTS/pull/4400) [`17d4c74`](https://github.com/ardatan/feTS/commit/17d4c7453fcfd528e72fc1d398d62aaf494504cc) Thanks [@ardatan](https://github.com/ardatan)! - dependencies updates:
+    - Updated dependency [`qs@^6.17.2` ↗︎](https://www.npmjs.com/package/qs/v/6.17.2) (from `^6.17.1`, in `dependencies`)
+
+- [#4330](https://github.com/ardatan/feTS/pull/4330) [`2c4efeb`](https://github.com/ardatan/feTS/commit/2c4efebfa36a7a39abd31989261b00f530ae307c) Thanks [@dependabot](https://github.com/apps/dependabot)! - dependencies updates:
+    - Updated dependency [`@whatwg-node/server@^0.13.3` ↗︎](https://www.npmjs.com/package/@whatwg-node/server/v/0.13.3) (from `^0.13.0`, in `dependencies`)
+
+- [#4400](https://github.com/ardatan/feTS/pull/4400) [`17d4c74`](https://github.com/ardatan/feTS/commit/17d4c7453fcfd528e72fc1d398d62aaf494504cc) Thanks [@ardatan](https://github.com/ardatan)! - dependencies updates:
+    - Updated dependency [`qs@^6.17.2` ↗︎](https://www.npmjs.com/package/qs/v/6.17.2) (from `^6.17.1`, in `dependencies`)
+
 ## 0.8.14
 
 ### Patch Changes
