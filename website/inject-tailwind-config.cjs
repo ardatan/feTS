@@ -1,5 +1,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const postcss = require('postcss');
+
+// Tailwind 4 emits theme/base/utilities after Guild's l-nextra layer. Later layers
+// win regardless of specificity, so Nextra docs styles lose to preflight unless
+// l-nextra is declared after base and before utilities.
+const CASCADE_LAYER_ORDER =
+  '@layer theme, l-base, base, l-nextra, l-components, components, utilities;';
 
 const tailwindConfigPath = path.resolve(__dirname, 'tailwind.config.ts');
 const tailwindCssPath = path.resolve(__dirname, 'node_modules/tailwindcss/index.css');
@@ -101,6 +108,9 @@ function injectTailwindConfig() {
       } else {
         root.prepend(configRule);
       }
+    },
+    OnceExit(root) {
+      root.prepend(postcss.parse(CASCADE_LAYER_ORDER));
     },
   };
 }
