@@ -14,6 +14,6 @@
     "@pulumi/cloudflare": "6.25.0",
     "@pulumi/pulumi": "^3.255.0",
     "typescript": "7.1.2",
-    "wrangler": "4.176.1"
+    "wrangler": "4.176.2"
   }
 }
