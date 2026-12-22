@@ -40,10 +40,6 @@ updates:
           - '@pulumi/*'
           - '@img/sharp-libvips-linux-x64'
           - 'sharp'
-          - '@jest/*'
-          - 'jest'
-          - 'babel-jest'
-          - '@babel/*'
         update-types:
           - 'minor'
           - 'patch'
@@ -58,16 +54,6 @@ updates:
         patterns:
           - '@img/sharp-libvips-linux-x64'
           - 'sharp'
-        update-types:
-          - 'major'
-          - 'minor'
-          - 'patch'
-      actions-deps-jest-babel:
-        patterns:
-          - '@jest/*'
-          - 'jest'
-          - 'babel-jest'
-          - '@babel/*'
         update-types:
           - 'major'
           - 'minor'

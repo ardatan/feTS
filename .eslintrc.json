@@ -52,9 +52,6 @@
   "overrides": [
     {
       "files": ["**/{test,tests,testing}/**/*.{ts,js}", "*.{spec,test}.{ts,js}"],
-      "env": {
-        "jest": true
-      },
       "rules": {
         "@typescript-eslint/no-unused-vars": "off"
       }

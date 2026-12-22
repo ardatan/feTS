@@ -42,7 +42,7 @@ Run these from the repository root before you open a pull request:
 
 | Command                    | What it does                                      |
 | -------------------------- | ------------------------------------------------- |
-| `npm test`                 | Runs the unit test suite with Jest                |
+| `npm test`                 | Runs the unit test suite with `node:test`         |
 | `npm run test:integration` | Runs the integration tests                        |
 | `npm run lint`             | Runs ESLint across the repository                 |
 | `npm run ts:check`         | Type-checks the repository with `tsc`             |
