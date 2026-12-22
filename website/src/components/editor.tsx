@@ -127,6 +127,46 @@ async function waitForAcquiredTypes(monaco: Monaco, isCancelled: () => boolean) 
   }
 }
 
+function inputErrorCount(
+  monaco: Monaco,
+  editor: ReturnType<Monaco['editor']['getEditors']>[number],
+) {
+  const model = editor.getModel();
+  if (!model) {
+    return 0;
+  }
+  return monaco.editor
+    .getModelMarkers({ resource: model.uri })
+    .filter(marker => marker.severity === monaco.MarkerSeverity.Error).length;
+}
+
+// fets types and the DOM libs arrive after the first typecheck. Until then the
+// sample reports missing names and an excessively deep instantiation, so keep
+// the loading state up until those errors have cleared and stayed clear.
+async function waitForCleanDiagnostics(
+  monaco: Monaco,
+  editor: ReturnType<Monaco['editor']['getEditors']>[number],
+  isCancelled: () => boolean,
+) {
+  const started = Date.now();
+  let sawErrors = false;
+  let cleanSince: number | undefined;
+
+  while (!isCancelled() && Date.now() - started < 25000) {
+    const errorCount = inputErrorCount(monaco, editor);
+    if (errorCount > 0) {
+      sawErrors = true;
+      cleanSince = undefined;
+    } else if (sawErrors || Date.now() - started > 1500) {
+      cleanSince ??= Date.now();
+      if (Date.now() - cleanSince >= 800) {
+        return;
+      }
+    }
+    await sleep(100);
+  }
+}
+
 async function showHoverAt(
   editor: ReturnType<Monaco['editor']['getEditors']>[number],
   position: InstanceType<Monaco['Position']>,
@@ -196,6 +236,11 @@ export function Editor() {
         editor.trigger('fold', 'editor.foldLevel2', {});
 
         await waitForAcquiredTypes(monaco, () => cancelled);
+        if (cancelled) {
+          return;
+        }
+
+        await waitForCleanDiagnostics(monaco, editor, () => cancelled);
         if (cancelled) {
           return;
         }
