@@ -1,39 +1,48 @@
-import { globalAgent } from 'http';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { globalAgent } from 'node:http';
+import { after, before, describe, it } from 'node:test';
 import { us_socket_local_port } from 'uWebSockets.js';
 import { fetch } from '@whatwg-node/fetch';
-import { app } from '../src/app';
+import { app } from '../src/app.ts';
+
+const expectedOpenAPI = JSON.parse(
+  readFileSync(new URL('./todolist.openapi.json', import.meta.url), 'utf8'),
+);
 
 describe('TodoList', () => {
   let port: number;
-  beforeAll(done => {
-    app.listen(0, listenSocket => {
-      if (!listenSocket) {
-        done.fail('Failed to start the server');
-        return;
-      }
-      port = us_socket_local_port(listenSocket);
-      done();
+  before(async () => {
+    await new Promise<void>((resolve, reject) => {
+      app.listen(0, listenSocket => {
+        if (!listenSocket) {
+          reject(new Error('Failed to start the server'));
+          return;
+        }
+        port = us_socket_local_port(listenSocket);
+        resolve();
+      });
     });
   });
-  afterAll(() => {
+  after(() => {
     app.close();
     globalAgent.destroy();
   });
   it('should work', async () => {
     const response = await fetch(`http://localhost:${port}/todos`);
-    expect(response.status).toBe(200);
-    await expect(response.json()).resolves.toEqual([]);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), []);
   });
   it('should show Swagger UI', async () => {
     const response = await fetch(`http://localhost:${port}/docs`);
-    expect(response.status).toBe(200);
-    expect(response.headers.get('content-type')).toBe('text/html');
-    await expect(response.text()).resolves.toContain('<title>SwaggerUI</title>');
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'text/html');
+    assert.equal((await response.text()).includes('<title>SwaggerUI</title>'), true);
   });
   it('should expose OpenAPI document', async () => {
     const response = await fetch(`http://localhost:${port}/openapi.json`);
-    expect(response.status).toBe(200);
-    expect(response.headers.get('content-type')).toContain('application/json');
-    await expect(response.json()).resolves.toMatchSnapshot();
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type')?.includes('application/json'), true);
+    assert.deepEqual(await response.json(), expectedOpenAPI);
   });
 });

@@ -1,4 +1,4 @@
-import type { TypedResponseWithJSONStatusMap } from '../../typed-fetch.js';
+import type { TypedResponseWithJSONStatusMap } from '../../typed-fetch.ts';
 
 export type OAuth2AuthParams<TSecurityScheme> = TSecurityScheme extends {
   type: 'oauth2';
@@ -134,33 +134,35 @@ export interface OAuthPathFailedResponse {
   error_uri?: string;
 }
 
-export enum OAuthPathErrorType {
+export const OAuthPathErrorType = {
   /**
    * The request is missing a parameter so the server can’t proceed with the request.
    * This may also be returned if the request includes an unsupported parameter or repeats a parameter.
    */
-  invalid_request = 'invalid_request',
+  invalid_request: 'invalid_request',
   /**
    * Client authentication failed, such as if the request contains an invalid client ID or secret.
    * Send an HTTP 401 response in this case.
    */
-  invalid_client = 'invalid_client',
+  invalid_client: 'invalid_client',
   /**
    * The authorization code (or user’s password for the password grant type) is invalid or expired.
    * This is also the error you would return if the redirect URL given in the authorization grant does not match the URL provided in this access token request.
    */
-  invalid_grant = 'invalid_grant',
+  invalid_grant: 'invalid_grant',
   /**
    * For access token requests that include a scope (password or client_credentials grants), this error indicates an invalid scope value in the request.
    */
-  invalid_scope = 'invalid_scope',
+  invalid_scope: 'invalid_scope',
   /**
    * This client is not authorized to use the requested grant type. For example, if you restrict which applications can use the Implicit grant, you would return this error for the other apps.
    */
-  unauthorized_client = 'unauthorized_client',
+  unauthorized_client: 'unauthorized_client',
   /**
    * If a grant type is requested that the authorization server doesn’t recognize, use this code.
    * Note that unknown grant types also use this specific error code rather than using the `invalid_request` above.
    */
-  unsupported_grant_type = 'unsupported_grant_type',
-}
+  unsupported_grant_type: 'unsupported_grant_type',
+} as const;
+
+export type OAuthPathErrorType = (typeof OAuthPathErrorType)[keyof typeof OAuthPathErrorType];

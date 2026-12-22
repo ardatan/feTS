@@ -1,4 +1,4 @@
-import { JSONofResponse, TypedResponse } from '../typed-fetch';
+import type { JSONofResponse, TypedResponse } from '../typed-fetch.ts';
 
 export type ClientTypedResponsePromise<TTypedResponse extends Response> =
   Promise<TTypedResponse> & {

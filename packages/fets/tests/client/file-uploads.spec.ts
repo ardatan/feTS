@@ -1,5 +1,7 @@
-import { createClient, createRouter, Response } from 'fets';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import { File } from '@whatwg-node/fetch';
+import { createClient, createRouter, Response } from '../../src/index.ts';
 
 describe('File Uploads', () => {
   const router = createRouter().route({
@@ -60,8 +62,8 @@ describe('File Uploads', () => {
         file,
       },
     });
-    expect(response.status).toEqual(200);
-    expect(await response.json()).toEqual({
+    assert.deepEqual(response.status, 200);
+    assert.deepEqual(await response.json(), {
       name: 'hello.txt',
       size: 5,
       text: 'hello',

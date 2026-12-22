@@ -1,4 +1,6 @@
-import { createRouter, Response, Type } from '../../src/index.js';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { createRouter, Response, Type } from '../../src/index.ts';
 
 describe('OpenAPI spec', () => {
   it('respects base path', async () => {
@@ -14,7 +16,7 @@ describe('OpenAPI spec', () => {
     });
     const res = await router.fetch('http://localhost:3000/api/openapi.json');
     const oas = await res.json();
-    expect(oas.servers[0].url).toBe('/api');
+    assert.equal(oas.servers[0].url, '/api');
   });
 
   it('marks required JSON body as required in OpenAPI spec', async () => {
@@ -32,7 +34,7 @@ describe('OpenAPI spec', () => {
     });
     const res = await router.fetch('http://localhost:3000/openapi.json');
     const oas = await res.json();
-    expect(oas.paths['/test'].post.requestBody.required).toBe(true);
+    assert.equal(oas.paths['/test'].post.requestBody.required, true);
   });
 
   it('marks optional JSON body as not required in OpenAPI spec', async () => {
@@ -52,7 +54,7 @@ describe('OpenAPI spec', () => {
     });
     const res = await router.fetch('http://localhost:3000/openapi.json');
     const oas = await res.json();
-    expect(oas.paths['/test'].post.requestBody.required).toBe(false);
+    assert.equal(oas.paths['/test'].post.requestBody.required, false);
   });
 
   it('marks required formData body as required in OpenAPI spec', async () => {
@@ -70,7 +72,7 @@ describe('OpenAPI spec', () => {
     });
     const res = await router.fetch('http://localhost:3000/openapi.json');
     const oas = await res.json();
-    expect(oas.paths['/upload'].post.requestBody.required).toBe(true);
+    assert.equal(oas.paths['/upload'].post.requestBody.required, true);
   });
 
   it('marks optional formData body as not required in OpenAPI spec', async () => {
@@ -90,6 +92,6 @@ describe('OpenAPI spec', () => {
     });
     const res = await router.fetch('http://localhost:3000/openapi.json');
     const oas = await res.json();
-    expect(oas.paths['/upload'].post.requestBody.required).toBe(false);
+    assert.equal(oas.paths['/upload'].post.requestBody.required, false);
   });
 });
