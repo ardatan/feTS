@@ -40,14 +40,14 @@ npm install
 
 Run these from the repository root before you open a pull request:
 
-| Command                    | What it does                                      |
-| -------------------------- | ------------------------------------------------- |
-| `npm test`                 | Runs the unit test suite with `node:test`         |
-| `npm run test:integration` | Runs the integration tests                        |
-| `npm run lint`             | Runs ESLint across the repository                 |
-| `npm run ts:check`         | Type-checks the repository with `tsc`             |
-| `npm run prettier:check`   | Checks formatting (use `npm run prettier` to fix) |
-| `npm run build`            | Builds the publishable packages                   |
+| Command                    | What it does                                                                  |
+| -------------------------- | ----------------------------------------------------------------------------- |
+| `npm test`                 | Runs the unit tests and fails if a file leaks memory or leaves an open handle |
+| `npm run test:integration` | Runs the integration tests                                                    |
+| `npm run lint`             | Runs ESLint across the repository                                             |
+| `npm run ts:check`         | Type-checks the repository with `tsc`                                         |
+| `npm run prettier:check`   | Checks formatting (use `npm run prettier` to fix)                             |
+| `npm run build`            | Builds the publishable packages                                               |
 
 Pre-commit hooks run ESLint and Prettier on staged files through `lint-staged`.
 

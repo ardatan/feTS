@@ -26,7 +26,7 @@
     "prettier": "npm run prettier:check -- --write",
     "prettier:check": "npx prettier --ignore-path .gitignore --ignore-path .prettierignore --check .",
     "release": "changeset publish",
-    "test": "node --test \"packages/fets/tests/**/*.spec.ts\" \"packages/fets/tests/**/*.test.ts\"",
+    "test": "node scripts/run-unit-tests.mjs",
     "test:integration": "node --test examples/todolist/__integration_tests__/todolist.spec.ts",
     "ts:check": "tsc --noEmit",
     "version": "changeset version"
@@ -48,6 +48,7 @@
     "ansi-styles": "7.0.0",
     "bob-the-bundler": "7.0.1",
     "cookie": "2.0.2",
+    "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-import": "2.32.0",
