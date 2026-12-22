@@ -1,4 +1,6 @@
-import { createClient, createRouter, Response } from 'fets';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { createClient, createRouter, Response } from '../../src/index.ts';
 
 describe('Client HTTP method casing', () => {
   it('should send PATCH method in uppercase', async () => {
@@ -20,7 +22,7 @@ describe('Client HTTP method casing', () => {
 
     const res = await client['/test'].patch();
 
-    expect(res.status).toBe(200);
-    expect(capturedMethod).toBe('PATCH');
+    assert.equal(res.status, 200);
+    assert.equal(capturedMethod, 'PATCH');
   });
 });

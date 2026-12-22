@@ -1,6 +1,6 @@
 import { Type } from '@sinclair/typebox';
-import { createRouter } from '../src/createRouter';
-import { Response } from '../src/Response';
+import { createRouter } from '../src/createRouter.ts';
+import { Response } from '../src/Response.ts';
 
 createRouter({
   openAPI: {

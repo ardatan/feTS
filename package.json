@@ -26,8 +26,8 @@
     "prettier": "npm run prettier:check -- --write",
     "prettier:check": "npx prettier --ignore-path .gitignore --ignore-path .prettierignore --check .",
     "release": "changeset publish",
-    "test": "jest --detectOpenHandles --detectLeaks",
-    "test:integration": "cross-env \"INTEGRATION_TEST=true\" jest --detectOpenHandles --no-watchman",
+    "test": "node --test \"packages/fets/tests/**/*.spec.ts\" \"packages/fets/tests/**/*.test.ts\"",
+    "test:integration": "node --test examples/todolist/__integration_tests__/todolist.spec.ts",
     "ts:check": "tsc --noEmit",
     "version": "changeset version"
   },

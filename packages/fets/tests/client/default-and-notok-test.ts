@@ -1,5 +1,5 @@
-import { createClient, type NormalizeOAS } from 'fets';
-import type kratosSchema from './fixtures/example-default-and-notok-oas';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import type kratosSchema from './fixtures/example-default-and-notok-oas.ts';
 
 export type KratosNormalized = NormalizeOAS<typeof kratosSchema>;
 export const kratos = createClient<KratosNormalized>({

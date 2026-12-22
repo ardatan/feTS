@@ -1,7 +1,7 @@
 import { Type } from '@sinclair/typebox';
-import { createClient } from '../src/client';
-import { createRouter } from '../src/createRouter';
-import { Response } from '../src/Response';
+import { createClient } from '../src/client/index.ts';
+import { createRouter } from '../src/createRouter.ts';
+import { Response } from '../src/Response.ts';
 
 const router = createRouter().route({
   path: '/user/:id',

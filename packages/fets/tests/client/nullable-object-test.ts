@@ -1,5 +1,5 @@
-import { createClient, type NormalizeOAS } from '../../src/client';
-import type nullableObjectOas from './fixtures/example-nullable-object-oas';
+import { createClient, type NormalizeOAS } from '../../src/client/index.ts';
+import type nullableObjectOas from './fixtures/example-nullable-object-oas.ts';
 
 const client = createClient<NormalizeOAS<typeof nullableObjectOas>>({});
 

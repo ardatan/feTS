@@ -1,12 +1,12 @@
 import { stringify as qsStringify, type IStringifyOptions } from 'qs';
 import { fetch, FormData } from '@whatwg-node/fetch';
 import { iterateAsyncVoid } from '@whatwg-node/server';
-import { EMPTY_OBJECT } from '../plugins/utils.js';
-import { HTTPMethod } from '../typed-fetch.js';
-import { OpenAPIDocument, Router, SecurityScheme } from '../types.js';
-import { isBlob } from '../utils.js';
-import { createClientTypedResponsePromise } from './clientResponse.js';
-import {
+import { EMPTY_OBJECT } from '../plugins/utils.ts';
+import type { HTTPMethod } from '../typed-fetch.ts';
+import type { OpenAPIDocument, Router, SecurityScheme } from '../types.ts';
+import { isBlob } from '../utils.ts';
+import { createClientTypedResponsePromise } from './clientResponse.ts';
+import type {
   ClientMethod,
   ClientOnFetchHookPayload,
   ClientOnRequestInitPayload,
@@ -20,7 +20,7 @@ import {
   OnFetchHook,
   OnRequestInitHook,
   OnResponseHook,
-} from './types.js';
+} from './types.ts';
 
 const qsOptions: IStringifyOptions = {
   indices: false,
@@ -32,13 +32,17 @@ function escapeRegExp(value: string): string {
 }
 
 export class ClientValidationError extends Error implements AggregateError {
-  constructor(
-    public readonly path: string,
-    public readonly method: HTTPMethod,
-    public errors: any[],
-    public response: Response,
-  ) {
+  readonly path: string;
+  readonly method: HTTPMethod;
+  errors: any[];
+  response: Response;
+
+  constructor(path: string, method: HTTPMethod, errors: any[], response: Response) {
     super(`Validation failed for ${method} ${path}`);
+    this.path = path;
+    this.method = method;
+    this.errors = errors;
+    this.response = response;
   }
 
   [Symbol.iterator]() {

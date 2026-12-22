@@ -1,12 +1,12 @@
 import {
   createClient,
-  OASJSONResponseSchema,
-  OASModel,
-  OASOutput,
   type FromSchema,
   type NormalizeOAS,
-} from 'fets';
-import type treeOAS from './fixtures/example-circular-ref-oas';
+  type OASJSONResponseSchema,
+  type OASModel,
+  type OASOutput,
+} from '../../src/index.ts';
+import type treeOAS from './fixtures/example-circular-ref-oas.ts';
 
 // This resolves circular reference correctly
 type NormalizedOAS = NormalizeOAS<typeof treeOAS>;

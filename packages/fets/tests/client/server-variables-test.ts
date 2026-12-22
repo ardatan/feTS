@@ -1,6 +1,6 @@
-import { createClient, type NormalizeOAS } from 'fets';
-import type { ClientOptionsWithStrictEndpoint } from '../../src/client/types';
-import serverVariablesOas from './fixtures/example-server-variables-oas';
+import type { ClientOptionsWithStrictEndpoint } from '../../src/client/types.ts';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import serverVariablesOas from './fixtures/example-server-variables-oas.ts';
 
 type NormOAS = NormalizeOAS<typeof serverVariablesOas>;
 

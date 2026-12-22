@@ -1,5 +1,5 @@
-import { createClient, RouteOutput } from 'fets';
-import type { router } from './router';
+import { createClient, type RouteOutput } from 'fets';
+import type { router } from './router.ts';
 
 const sdk = createClient<typeof router>({});
 
