@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@pulumi/aws": "7.58.0",
-    "@pulumi/pulumi": "3.282.0",
+    "@pulumi/pulumi": "3.283.0",
     "@types/aws-lambda": "8.10.166",
     "esbuild": "0.28.2",
     "typescript": "7.1.2"
