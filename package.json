@@ -70,7 +70,7 @@
     "ts-jest": "29.4.15",
     "tslib": "2.9.1",
     "typescript": "7.1.2",
-    "webpack": "5.114.2"
+    "webpack": "5.114.4"
   },
   "overrides": {
     "@pulumi/pulumi": "3.282.0",
@@ -82,7 +82,7 @@
     "esbuild": "0.28.2",
     "estree-util-value-to-estree": "3.5.0",
     "js-yaml": "5.6.1",
-    "katex": "0.19.1",
+    "katex": "0.19.2",
     "micromatch": "4.0.8",
     "next": "16.5.3",
     "postcss-selector-parser": "7.2.1",
@@ -90,7 +90,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tmp": "0.2.7",
-    "webpack": "5.114.2"
+    "webpack": "5.114.4"
   },
   "lint-staged": {
     "packages/**/*.{ts,tsx}": [
