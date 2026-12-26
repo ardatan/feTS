@@ -1,4 +1,4 @@
-import { HTTPError, RouterPlugin, Type } from 'fets';
+import { HTTPError, Type, type RouterPlugin } from 'fets';
 
 export const TOKEN = '1234-5678-9123-4567';
 

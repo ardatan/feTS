@@ -1,5 +1,5 @@
-import { createClient, type NormalizeOAS } from 'fets';
-import exampleSpringOas from './fixtures/example-spring-oas';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import exampleSpringOas from './fixtures/example-spring-oas.ts';
 
 const client = createClient<NormalizeOAS<typeof exampleSpringOas>>({
   endpoint: 'http://localhost:8080',

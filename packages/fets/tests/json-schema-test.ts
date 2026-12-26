@@ -1,4 +1,4 @@
-// import { createClient } from '../src/client/createClient.js';
+// import { createClient } from '../src/client/createClient.ts';
 import { createRouter, Response } from /* RouteInput, RouteOutput */ '../src/index.js';
 
 async function main() {

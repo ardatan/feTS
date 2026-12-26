@@ -1,12 +1,12 @@
 import type { B, Call, Fn, Objects, Pipe, Strings, Tuples } from 'hotscript';
-import { type O } from 'ts-toolbelt';
-import {
+import type { O } from 'ts-toolbelt';
+import type {
   HTTPMethod,
   NotOkStatusCode,
   OkStatusCode,
   StatusCode,
   TypedResponse,
-} from '../typed-fetch.js';
+} from '../typed-fetch.ts';
 import type {
   ExtractPathParamsWithBrackets,
   ExtractPathParamsWithPattern,
@@ -14,9 +14,9 @@ import type {
   JSONSchema,
   OpenAPIDocument,
   Simplify,
-} from '../types.js';
-import type { OASOAuthPath, OAuth2AuthParams } from './auth/oauth.js';
-import { ClientTypedResponsePromise } from './clientResponse.js';
+} from '../types.ts';
+import type { OASOAuthPath, OAuth2AuthParams } from './auth/oauth.ts';
+import type { ClientTypedResponsePromise } from './clientResponse.ts';
 
 type JSONSchema7TypeName =
   | 'string' //

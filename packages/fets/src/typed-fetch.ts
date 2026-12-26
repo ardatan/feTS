@@ -1,4 +1,4 @@
-import { StatusCodeMap } from './types';
+import type { StatusCodeMap } from './types.ts';
 
 export type OkStatusCode = 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207 | 208 | 226;
 

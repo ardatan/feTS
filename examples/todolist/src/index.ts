@@ -1,7 +1,7 @@
 import { promises as fsPromises } from 'node:fs';
 import { join } from 'node:path';
-import { app } from './app';
-import { router } from './router';
+import { app } from './app.ts';
+import { router } from './router.ts';
 
 app.listen(3000, () => {
   console.log('SwaggerUI is served at http://localhost:3000/docs');

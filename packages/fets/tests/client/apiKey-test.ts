@@ -1,5 +1,5 @@
-import { createClient, type NormalizeOAS } from '../../src';
-import type apiKeyExampleOas from './fixtures/example-apiKey-header-oas';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import type apiKeyExampleOas from './fixtures/example-apiKey-header-oas.ts';
 
 type NormalizedOAS = NormalizeOAS<typeof apiKeyExampleOas>;
 const client = createClient<NormalizedOAS>({});
