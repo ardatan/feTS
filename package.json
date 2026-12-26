@@ -73,7 +73,7 @@
     "webpack": "5.114.4"
   },
   "overrides": {
-    "@pulumi/pulumi": "3.282.0",
+    "@pulumi/pulumi": "3.283.0",
     "@xmldom/xmldom": "0.9.12",
     "braces": "3.0.3",
     "cookie": "2.0.2",
