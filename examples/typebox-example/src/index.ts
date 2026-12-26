@@ -1,6 +1,6 @@
 import { createServer } from 'http';
 import * as crypto from 'node:crypto';
-import { createRouter, FromSchema, Response, Type } from 'fets';
+import { createRouter, Response, Type, type FromSchema } from 'fets';
 
 const UUIDSchema = Type.String({
   format: 'uuid',

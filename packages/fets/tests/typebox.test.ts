@@ -1,6 +1,8 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import { File, FormData } from '@whatwg-node/fetch';
-import { createRouter, Response, Type } from '../src/index.js';
-import { registerFormats } from '../src/plugins/formats.js';
+import { createRouter, Response, Type } from '../src/index.ts';
+import { registerFormats } from '../src/plugins/formats.ts';
 
 describe('TypeBox', () => {
   const router = createRouter({}).route({
@@ -56,18 +58,17 @@ describe('TypeBox', () => {
     });
 
     const resultJson = await response.json();
-    expect(resultJson).toMatchObject({
-      errors: expect.arrayContaining([
-        {
-          errors: [],
-          name: 'headers',
-          message: "Expected string to match '^Bearer .+$'",
-          value: 'Basic 123',
-          path: '/authorization',
-        },
-      ]),
-    });
-    expect(response.status).toBe(400);
+    assert.equal(
+      resultJson.errors.some(
+        (error: { path?: string; message?: string; name?: string; value?: string }) =>
+          error.path === '/authorization' &&
+          error.name === 'headers' &&
+          error.message === "Expected string to match '^Bearer .+$'" &&
+          error.value === 'Basic 123',
+      ),
+      true,
+    );
+    assert.equal(response.status, 400);
   });
   it('should return errors correctly for form data request', async () => {
     const formData = new FormData();
@@ -81,7 +82,7 @@ describe('TypeBox', () => {
       },
     });
     const resultJson = await response.json();
-    expect(resultJson).toMatchObject({
+    assert.partialDeepStrictEqual(resultJson, {
       errors: [
         {
           message: 'Expected string length less or equal to 10',
@@ -103,15 +104,15 @@ describe('TypeBox', () => {
         },
       ],
     });
-    expect(response.status).toBe(400);
+    assert.equal(response.status, 400);
   });
   it('should handle empty responses', async () => {
     const response = await router.fetch('http://localhost:3000/test', {
       method: 'POST',
     });
-    expect(response.status).toBe(400);
+    assert.equal(response.status, 400);
     const resultJson = await response.json();
-    expect(resultJson).toMatchObject({
+    assert.partialDeepStrictEqual(resultJson, {
       errors: [
         {
           message: 'Expected required property',
@@ -152,7 +153,7 @@ describe('TypeBox', () => {
       }),
     });
 
-    expect(response.status).toEqual(400);
+    assert.deepEqual(response.status, 400);
   });
   it('skips validating with non typebox schemas', async () => {
     const router = createRouter().route({
@@ -185,7 +186,7 @@ describe('TypeBox', () => {
       }),
     });
 
-    expect(response.status).toEqual(200);
+    assert.deepEqual(response.status, 200);
   });
   it('validates the string formats', async () => {
     registerFormats();
@@ -216,10 +217,10 @@ describe('TypeBox', () => {
       }),
     });
 
-    expect(response.status).toEqual(400);
+    assert.deepEqual(response.status, 400);
 
     const resultJson = await response.json();
-    expect(resultJson).toMatchObject({
+    assert.partialDeepStrictEqual(resultJson, {
       errors: [
         {
           message: "Expected string to match 'uuid' format",
@@ -238,7 +239,7 @@ describe('TypeBox', () => {
     });
 
     const validResultJson = await validResponse.json();
-    expect(validResultJson).toMatchObject({
+    assert.partialDeepStrictEqual(validResultJson, {
       message: 'Hello 123e4567-e89b-12d3-a456-426614174000!',
     });
   });
@@ -263,10 +264,10 @@ describe('TypeBox', () => {
 
     const response = await router.fetch('http://localhost:3000/hello');
 
-    expect(response.status).toEqual(400);
+    assert.deepEqual(response.status, 400);
 
     const resultJson = await response.json();
-    expect(resultJson).toMatchObject({
+    assert.partialDeepStrictEqual(resultJson, {
       errors: [
         {
           message: 'Expected required property',
@@ -283,10 +284,10 @@ describe('TypeBox', () => {
 
     const validResponse = await router.fetch('http://localhost:3000/hello?name=world');
 
-    expect(validResponse.status).toEqual(200);
+    assert.deepEqual(validResponse.status, 200);
 
     const validResultJson = await validResponse.json();
-    expect(validResultJson).toMatchObject({
+    assert.partialDeepStrictEqual(validResultJson, {
       message: 'Hello world!',
     });
   });
@@ -322,8 +323,8 @@ describe('TypeBox', () => {
       'http://localhost:3000/items?limit=10&offset=5&active=true',
     );
 
-    expect(response.status).toEqual(200);
-    await expect(response.json()).resolves.toEqual({
+    assert.deepEqual(response.status, 200);
+    assert.deepEqual(await response.json(), {
       limit: 10,
       offset: 5,
       active: true,

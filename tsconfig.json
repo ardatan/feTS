@@ -9,6 +9,8 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "rewriteRelativeImportExtensions": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
     "importHelpers": true,
     "resolveJsonModule": true,
     "sourceMap": true,
@@ -29,7 +31,7 @@
       "@e2e/*": ["./e2e/*/src/index.ts"],
       "fets": ["./packages/fets/src/index.ts"]
     },
-    "types": ["node", "jest"],
+    "types": ["node"],
     "rootDir": "."
   },
   "include": ["packages", "e2e", "examples"],

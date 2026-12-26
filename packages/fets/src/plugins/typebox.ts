@@ -1,9 +1,9 @@
 import { TypeGuard, type TSchema } from '@sinclair/typebox';
-import { TypeCompiler, ValueError, ValueErrorIterator } from '@sinclair/typebox/compiler';
+import { TypeCompiler, ValueErrorIterator, type ValueError } from '@sinclair/typebox/compiler';
 import { Value } from '@sinclair/typebox/value';
 import { HTTPError } from '@whatwg-node/server';
-import { RouterComponentsBase, RouterPlugin } from '../types.js';
-import { getHeadersObj } from './utils.js';
+import type { RouterComponentsBase, RouterPlugin } from '../types.ts';
+import { getHeadersObj } from './utils.ts';
 
 type ValidateFn = <T>(data: T) => ValueErrorIterator;
 

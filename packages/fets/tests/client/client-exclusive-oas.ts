@@ -1,5 +1,5 @@
-import { createClient, NormalizeOAS } from 'fets';
-import exampleExclusiveOas from './fixtures/example-exclusive-oas';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import exampleExclusiveOas from './fixtures/example-exclusive-oas.ts';
 
 const client = createClient<NormalizeOAS<typeof exampleExclusiveOas>>({});
 

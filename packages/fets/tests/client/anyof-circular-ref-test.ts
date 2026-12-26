@@ -1,8 +1,8 @@
-import { createClient, OASModel, type NormalizeOAS } from 'fets';
+import { createClient, type NormalizeOAS, type OASModel } from '../../src/index.ts';
 
 // This resolves anyOf circular reference correctly
 type NormalizedOAS = NormalizeOAS<
-  (typeof import('./fixtures/example-anyof-circular-ref-oas'))['default']
+  (typeof import('./fixtures/example-anyof-circular-ref-oas.ts'))['default']
 >;
 
 // OASModel should work for the schemas

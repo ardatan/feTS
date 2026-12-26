@@ -1,5 +1,5 @@
-import { createClient, type NormalizeOAS } from '../../src';
-import type formUrlEncodedOas from './fixtures/example-form-url-encoded.oas';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import type formUrlEncodedOas from './fixtures/example-form-url-encoded.oas.ts';
 
 const client = createClient<NormalizeOAS<typeof formUrlEncodedOas>>({});
 
