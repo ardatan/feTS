@@ -48,7 +48,7 @@
     "@types/express": "^5.0.6",
     "@types/qs": "^6.15.1",
     "express": "^5.2.1",
-    "html-minifier-terser": "7.2.0"
+    "html-minifier-terser": "8.0.0"
   },
   "publishConfig": {
     "directory": "dist",
