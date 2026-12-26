@@ -159,21 +159,42 @@ export async function assertBye(endpoint: string) {
   console.log(`\t✅ '/bye' endpoint is available`);
 }
 
+function isTransientCloudflareMiss(reason: unknown): boolean {
+  const text = reason instanceof Error ? reason.message : String(reason);
+  return (
+    text.includes('workers_dev_script_not_found') ||
+    text.includes('Error 1042') ||
+    text.includes('No Workers script was found') ||
+    text.includes('Page not found')
+  );
+}
+
 export async function assertDeployedEndpoint(url: string) {
   await waitForEndpoint(url, 5, 10000);
-  const results = await Promise.allSettled([
-    assertIndex(url),
-    assertGreetings(url),
-    assertBye(url),
-  ]);
-  let failed = false;
-  results.forEach(result => {
-    if (result.status === 'rejected') {
-      failed = true;
-      console.error(result.reason);
+  const attempts = 5;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    const results = await Promise.allSettled([
+      assertIndex(url),
+      assertGreetings(url),
+      assertBye(url),
+    ]);
+    const failures = results.filter(
+      (result): result is PromiseRejectedResult => result.status === 'rejected',
+    );
+    if (failures.length === 0) {
+      return;
     }
-  });
-  if (failed) {
-    throw new Error('⚠️ Some tests failed');
+    failures.forEach(result => {
+      console.error(result.reason);
+    });
+    const transient = failures.every(result => isTransientCloudflareMiss(result.reason));
+    if (!transient || attempt === attempts) {
+      throw new Error('⚠️ Some tests failed');
+    }
+    console.warn(
+      `ℹ️ Transient Cloudflare edge miss, retrying endpoint checks (attempt ${attempt}/${attempts})...`,
+    );
+    await new Promise(resolve => setTimeout(resolve, 2000));
   }
+  throw new Error('⚠️ Some tests failed');
 }
