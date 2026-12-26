@@ -1,5 +1,5 @@
 import { createClient, type NormalizeOAS } from 'fets';
-import type clickhouseOas from './clickhouse-oas';
+import type clickhouseOas from './clickhouse-oas.ts';
 
 const clickhouseClient = createClient<NormalizeOAS<typeof clickhouseOas>>({
   endpoint: 'https://api.clickhouse.cloud',

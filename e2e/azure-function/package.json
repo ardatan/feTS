@@ -4,17 +4,16 @@
   "private": true,
   "scripts": {
     "build": "node scripts/bundle.js",
-    "e2e": "tsx scripts/e2e.ts"
+    "e2e": "node scripts/e2e.ts"
   },
   "dependencies": {
     "@azure/functions": "4.17.1",
     "@e2e/shared-scripts": "0.0.0"
   },
   "devDependencies": {
-    "@pulumi/azure-native": "3.32.0",
+    "@pulumi/azure-native": "3.32.2",
     "@pulumi/pulumi": "^3.255.0",
     "esbuild": "0.28.2",
-    "tsx": "4.23.15",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

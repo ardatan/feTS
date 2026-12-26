@@ -4,17 +4,16 @@
   "private": true,
   "scripts": {
     "build": "node scripts/bundle.js",
-    "e2e": "tsx scripts/e2e.ts"
+    "e2e": "node scripts/e2e.ts"
   },
   "dependencies": {
     "@e2e/shared-scripts": "0.0.0"
   },
   "devDependencies": {
-    "@pulumi/aws": "7.56.0",
-    "@pulumi/pulumi": "3.279.0",
-    "@types/aws-lambda": "8.10.164",
+    "@pulumi/aws": "7.58.0",
+    "@pulumi/pulumi": "3.283.0",
+    "@types/aws-lambda": "8.10.166",
     "esbuild": "0.28.2",
-    "tsx": "4.23.15",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

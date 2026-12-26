@@ -1,5 +1,5 @@
 import { createClient, type NormalizeOAS } from 'fets';
-import type navitiaOas from './navitia-oas';
+import type navitiaOas from './navitia-oas.ts';
 
 const navitiaClient = createClient<NormalizeOAS<typeof navitiaOas>>({
   endpoint: 'https://api.fireblocks.io/v1',

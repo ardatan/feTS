@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "wrangler deploy --dry-run --outdir=dist",
-    "e2e": "tsx scripts/e2e.ts",
+    "e2e": "node scripts/e2e.ts",
     "start": "wrangler dev"
   },
   "dependencies": {
@@ -13,8 +13,7 @@
   "devDependencies": {
     "@pulumi/cloudflare": "6.25.0",
     "@pulumi/pulumi": "^3.255.0",
-    "tsx": "4.23.15",
-    "typescript": "7.0.2",
-    "wrangler": "4.171.0"
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
   }
 }

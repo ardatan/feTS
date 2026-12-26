@@ -59,7 +59,7 @@ export default {
     <Anchor title="FETS" className="flex shrink-0 items-center gap-x-1.5 hover:opacity-75" href="/">
       <FetsLogo />
       <div>
-        <h1 className="text-sm font-bold leading-tight">FETS</h1>
+        <h1 className="text-sm leading-tight font-bold">FETS</h1>
         <h2 className="text-xs max-lg:hidden">{PRODUCTS.FETS.title}</h2>
       </div>
     </Anchor>

@@ -6,6 +6,7 @@
     "sourceMap": true,
     "lib": ["esnext", "DOM", "DOM.Iterable"],
     "allowSyntheticDefaultImports": true,
+    "rewriteRelativeImportExtensions": true,
     "skipLibCheck": true,
     "outDir": "dist",
     "strict": true,

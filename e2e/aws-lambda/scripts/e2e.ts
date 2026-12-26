@@ -1,5 +1,5 @@
 import { runTests } from '@e2e/shared-scripts';
-import { createAwsLambdaDeployment } from './createAwsLambdaDeployment';
+import { createAwsLambdaDeployment } from './createAwsLambdaDeployment.ts';
 
 runTests(createAwsLambdaDeployment())
   .then(() => {
