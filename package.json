@@ -61,16 +61,16 @@
     "eslint-plugin-tailwindcss": "3.18.3",
     "husky": "9.1.7",
     "jest": "30.5.2",
-    "js-yaml": "5.6.1",
+    "js-yaml": "5.6.2",
     "lint-staged": "17.7.1",
     "patch-package": "8.0.1",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "ts-jest": "29.4.16",
     "tslib": "2.9.1",
     "typescript": "7.1.2",
-    "webpack": "5.114.4"
+    "webpack": "5.114.5"
   },
   "overrides": {
     "@pulumi/pulumi": "3.283.0",
@@ -81,8 +81,8 @@
     "dompurify": "3.5.2",
     "esbuild": "0.28.2",
     "estree-util-value-to-estree": "3.5.0",
-    "js-yaml": "5.6.1",
-    "katex": "0.19.2",
+    "js-yaml": "5.6.2",
+    "katex": "0.19.5",
     "micromatch": "4.0.8",
     "next": "16.5.3",
     "postcss-selector-parser": "7.2.1",
@@ -90,7 +90,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tmp": "0.2.7",
-    "webpack": "5.114.4"
+    "webpack": "5.114.5"
   },
   "lint-staged": {
     "packages/**/*.{ts,tsx}": [
