@@ -31,16 +31,17 @@
     "@typescript/sandbox": "^0.1.14",
     "dompurify": "3.5.2",
     "estree-util-value-to-estree": "3.5.0",
+    "katex": "0.19.5",
     "monaco-editor": "0.58.0",
     "postcss-import": "17.0.1",
     "postcss-lightningcss": "1.1.2",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
-    "webpack": "5.114.4"
+    "webpack": "5.114.5"
   },
   "overrides": {
     "dompurify": "3.5.2",
-    "webpack": "5.114.4"
+    "webpack": "5.114.5"
   }
 }
