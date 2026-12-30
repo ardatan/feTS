@@ -1,7 +1,7 @@
 name: cleanup-actions-storage
 
-# 1) pull_request_target closed: drop caches for that PR's refs (works for forks)
-# 2) schedule / workflow_dispatch: drop every non-default-branch cache
+# 1) pull_request closed: drop caches for that PR's refs (same-repo PRs only)
+# 2) schedule / workflow_dispatch: drop every non-default-branch cache, including forks
 # 3) push (lockfile/package.json) or workflow_dispatch: on the default branch,
 #    drop lockfile-keyed caches that no longer match the current lockfile hash
 
@@ -9,7 +9,7 @@ on:
   schedule:
     - cron: '0 5 * * 1'
   workflow_dispatch:
-  pull_request_target:
+  pull_request:
     types: [closed]
   push:
     branches: [master]
@@ -24,6 +24,10 @@ permissions:
 jobs:
   prune-caches:
     name: prune Actions caches
+    # Fork PRs and Dependabot-triggered runs get a read-only token and cannot delete caches
+    if: >-
+      github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name ==
+      github.repository && github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout default branch
@@ -104,7 +108,7 @@ jobs:
             let deleted = 0;
             let kept = 0;
 
-            if (eventName === 'pull_request_target' || eventName === 'pull_request') {
+            if (eventName === 'pull_request') {
               const n = process.env.PR_NUMBER;
               const headRef = process.env.HEAD_REF;
               const sameRepo = process.env.SAME_REPO === 'true';
