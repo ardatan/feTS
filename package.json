@@ -55,7 +55,7 @@
     "cookie": "2.0.2",
     "cross-env": "10.1.0",
     "eslint": "10.17.0",
-    "eslint-config-prettier": "10.2.0",
+    "eslint-config-prettier": "10.3.0",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-n": "18.6.0",
     "eslint-plugin-tailwindcss": "3.18.3",
