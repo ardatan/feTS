@@ -29,9 +29,9 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@typescript/sandbox": "^0.1.14",
-    "dompurify": "3.5.2",
+    "dompurify": "3.5.3",
     "estree-util-value-to-estree": "3.5.0",
-    "katex": "0.19.6",
+    "katex": "0.19.8",
     "monaco-editor": "0.58.0",
     "postcss-import": "17.0.1",
     "postcss-lightningcss": "1.1.2",
@@ -41,7 +41,7 @@
     "webpack": "5.114.5"
   },
   "overrides": {
-    "dompurify": "3.5.2",
+    "dompurify": "3.5.3",
     "webpack": "5.114.5"
   }
 }
