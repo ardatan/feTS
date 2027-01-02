@@ -1,7 +1,9 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import { CookieStore } from '@whatwg-node/cookie-store';
 import { Headers, Response } from '@whatwg-node/fetch';
-import { createClient } from '../../../src/client/createClient';
-import { useClientCookieStore } from '../../../src/client/plugins/useClientCookieStore';
+import { createClient } from '../../../src/client/createClient.ts';
+import { useClientCookieStore } from '../../../src/client/plugins/useClientCookieStore.ts';
 
 describe('useClientCookieStore', () => {
   it('should work', async () => {
@@ -22,8 +24,8 @@ describe('useClientCookieStore', () => {
       plugins: [useClientCookieStore(cookieStore)],
     });
     await client['/test'].get();
-    expect(receivedCookie).toBe('foo=bar');
+    assert.equal(receivedCookie, 'foo=bar');
     const responseCookie = await cookieStore.get('test');
-    expect(responseCookie?.value).toBe('1');
+    assert.equal(responseCookie?.value, '1');
   });
 });

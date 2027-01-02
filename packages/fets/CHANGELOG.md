@@ -1,5 +1,11 @@
 # fets
 
+## 0.8.16
+
+### Patch Changes
+
+- [`a78e0fd`](https://github.com/ardatan/feTS/commit/a78e0fdc25b2e8a151fe9ace3e6efa618fbdfec2) Thanks [@cursoragent](https://github.com/cursoragent)! - Load package sources with Node's TypeScript support and run the test suite with node:test.
+
 ## 0.8.15
 
 ### Patch Changes

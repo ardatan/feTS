@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@types/node": "26.6.12",
-    "fets": "0.8.15",
+    "fets": "0.8.16",
     "typescript": "^7.0.0"
   },
   "devDependencies": {

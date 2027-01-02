@@ -1,4 +1,4 @@
-import { createRouter, FromSchema, Response } from 'fets';
+import { createRouter, Response, type FromSchema } from 'fets';
 
 const TodoSchema = {
   type: 'object',

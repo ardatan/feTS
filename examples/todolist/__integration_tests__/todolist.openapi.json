@@ -1,6 +1,3 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
-
-exports[`TodoList should expose OpenAPI document 1`] = `
 {
   "components": {
     "schemas": {
@@ -8,24 +5,21 @@ exports[`TodoList should expose OpenAPI document 1`] = `
         "additionalProperties": false,
         "properties": {
           "content": {
-            "type": "string",
+            "type": "string"
           },
           "id": {
-            "type": "string",
-          },
+            "type": "string"
+          }
         },
-        "required": [
-          "id",
-          "content",
-        ],
-        "type": "object",
-      },
-    },
+        "required": ["id", "content"],
+        "type": "object"
+      }
+    }
   },
   "info": {
     "description": "A simple todo list example with feTS",
     "title": "Todo List Example",
-    "version": "1.0.0",
+    "version": "1.0.0"
   },
   "openapi": "3.0.1",
   "paths": {
@@ -39,31 +33,29 @@ exports[`TodoList should expose OpenAPI document 1`] = `
                 "additionalProperties": false,
                 "properties": {
                   "content": {
-                    "type": "string",
-                  },
+                    "type": "string"
+                  }
                 },
-                "required": [
-                  "content",
-                ],
-                "type": "object",
-              },
-            },
+                "required": ["content"],
+                "type": "object"
+              }
+            }
           },
-          "required": true,
+          "required": true
         },
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Todo",
-                },
-              },
+                  "$ref": "#/components/schemas/Todo"
+                }
+              }
             },
-            "description": "",
-          },
-        },
-      },
+            "description": ""
+          }
+        }
+      }
     },
     "/todo/{id}": {
       "delete": {
@@ -74,9 +66,9 @@ exports[`TodoList should expose OpenAPI document 1`] = `
             "name": "id",
             "required": true,
             "schema": {
-              "type": "string",
-            },
-          },
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -86,17 +78,15 @@ exports[`TodoList should expose OpenAPI document 1`] = `
                   "additionalProperties": false,
                   "properties": {
                     "id": {
-                      "type": "string",
-                    },
+                      "type": "string"
+                    }
                   },
-                  "required": [
-                    "id",
-                  ],
-                  "type": "object",
-                },
-              },
+                  "required": ["id"],
+                  "type": "object"
+                }
+              }
             },
-            "description": "",
+            "description": ""
           },
           "404": {
             "content": {
@@ -105,19 +95,17 @@ exports[`TodoList should expose OpenAPI document 1`] = `
                   "additionalProperties": false,
                   "properties": {
                     "error": {
-                      "type": "string",
-                    },
+                      "type": "string"
+                    }
                   },
-                  "required": [
-                    "error",
-                  ],
-                  "type": "object",
-                },
-              },
+                  "required": ["error"],
+                  "type": "object"
+                }
+              }
             },
-            "description": "",
-          },
-        },
+            "description": ""
+          }
+        }
       },
       "get": {
         "description": "Get a todo",
@@ -127,20 +115,20 @@ exports[`TodoList should expose OpenAPI document 1`] = `
             "name": "id",
             "required": true,
             "schema": {
-              "type": "string",
-            },
-          },
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Todo",
-                },
-              },
+                  "$ref": "#/components/schemas/Todo"
+                }
+              }
             },
-            "description": "",
+            "description": ""
           },
           "404": {
             "content": {
@@ -149,17 +137,17 @@ exports[`TodoList should expose OpenAPI document 1`] = `
                   "additionalProperties": false,
                   "properties": {
                     "message": {
-                      "type": "string",
-                    },
+                      "type": "string"
+                    }
                   },
-                  "type": "object",
-                },
-              },
+                  "type": "object"
+                }
+              }
             },
-            "description": "",
-          },
-        },
-      },
+            "description": ""
+          }
+        }
+      }
     },
     "/todos": {
       "get": {
@@ -170,16 +158,16 @@ exports[`TodoList should expose OpenAPI document 1`] = `
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/Todo",
+                    "$ref": "#/components/schemas/Todo"
                   },
-                  "type": "array",
-                },
-              },
+                  "type": "array"
+                }
+              }
             },
-            "description": "",
-          },
-        },
-      },
+            "description": ""
+          }
+        }
+      }
     },
     "/upload": {
       "post": {
@@ -192,21 +180,19 @@ exports[`TodoList should expose OpenAPI document 1`] = `
                 "properties": {
                   "description": {
                     "maxLength": 255,
-                    "type": "string",
+                    "type": "string"
                   },
                   "file": {
                     "format": "binary",
-                    "type": "string",
-                  },
+                    "type": "string"
+                  }
                 },
-                "required": [
-                  "file",
-                ],
-                "type": "object",
-              },
-            },
+                "required": ["file"],
+                "type": "object"
+              }
+            }
           },
-          "required": true,
+          "required": true
         },
         "responses": {
           "200": {
@@ -216,36 +202,30 @@ exports[`TodoList should expose OpenAPI document 1`] = `
                   "additionalProperties": false,
                   "properties": {
                     "description": {
-                      "type": "string",
+                      "type": "string"
                     },
                     "lastModified": {
-                      "type": "number",
+                      "type": "number"
                     },
                     "name": {
-                      "type": "string",
+                      "type": "string"
                     },
                     "size": {
-                      "type": "number",
+                      "type": "number"
                     },
                     "type": {
-                      "type": "string",
-                    },
+                      "type": "string"
+                    }
                   },
-                  "required": [
-                    "name",
-                    "type",
-                    "size",
-                    "lastModified",
-                  ],
-                  "type": "object",
-                },
-              },
+                  "required": ["name", "type", "size", "lastModified"],
+                  "type": "object"
+                }
+              }
             },
-            "description": "",
-          },
-        },
-      },
-    },
-  },
+            "description": ""
+          }
+        }
+      }
+    }
+  }
 }
-`;

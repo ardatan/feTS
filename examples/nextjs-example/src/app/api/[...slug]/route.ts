@@ -1,4 +1,4 @@
-import { createRouter, FromSchema, Response, Type } from 'fets';
+import { createRouter, Response, Type, type FromSchema } from 'fets';
 
 const TODO_SCHEMA = Type.Object({
   id: Type.String(),

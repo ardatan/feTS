@@ -1,5 +1,7 @@
-import { createClient, type NormalizeOAS } from 'fets';
-import type clientQuerySerializationOAS from './client/fixtures/example-client-query-serialization-oas';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { createClient, type NormalizeOAS } from '../src/index.ts';
+import type clientQuerySerializationOAS from './client/fixtures/example-client-query-serialization-oas.ts';
 
 type NormalizedOAS = NormalizeOAS<typeof clientQuerySerializationOAS>;
 
@@ -31,11 +33,15 @@ describe('Client Abort', () => {
         }),
     });
 
+    const controller = new AbortController();
+    const responsePromise = client['/get'].get({ signal: controller.signal });
+    controller.abort();
+
     try {
-      await client['/get'].get({ signal: AbortSignal.timeout(1) });
+      await responsePromise;
       throw new Error('The request should have been aborted');
     } catch (e: any) {
-      expect(['TimeoutError', 'AbortError']).toContain(e.name);
+      assert.equal(['TimeoutError', 'AbortError'].includes(e.name), true);
     }
   });
 });

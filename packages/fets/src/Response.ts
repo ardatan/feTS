@@ -1,5 +1,5 @@
 import { Response as OriginalResponse } from '@whatwg-node/fetch';
-import { StatusCode, TypedResponse, TypedResponseCtor } from './typed-fetch.js';
+import type { StatusCode, TypedResponse, TypedResponseCtor } from './typed-fetch.ts';
 
 // This allows us to hook into serialization of the response body
 /**

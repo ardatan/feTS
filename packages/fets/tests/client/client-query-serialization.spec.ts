@@ -1,6 +1,8 @@
-import { createClient, type NormalizeOAS } from 'fets';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import { Request, Response } from '@whatwg-node/fetch';
-import type clientQuerySerializationOAS from './fixtures/example-client-query-serialization-oas';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import type clientQuerySerializationOAS from './fixtures/example-client-query-serialization-oas.ts';
 
 describe('Client', () => {
   describe('GET', () => {
@@ -30,13 +32,14 @@ describe('Client', () => {
 
       const resJson = await response.json();
 
-      expect(resJson.url).toBe(
+      assert.equal(
+        resJson.url,
         'https://postman-echo.com/get?shallow=foo&deep%5Bkey1%5D=bar&deep%5Bkey2%5D=baz&array=qux&array=quux',
       );
     });
     it('lazily handles json', async () => {
       const resJson = await client['/get'].get().json();
-      expect(resJson.url).toBe('https://postman-echo.com/get');
+      assert.equal(resJson.url, 'https://postman-echo.com/get');
     });
   });
 });

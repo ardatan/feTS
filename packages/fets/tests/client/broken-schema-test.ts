@@ -1,5 +1,5 @@
-import { createClient, NormalizeOAS } from '../../src/client';
-import type brokenSchemaOas from './fixtures/example-broken-schema-oas';
+import { createClient, type NormalizeOAS } from '../../src/client/index.ts';
+import type brokenSchemaOas from './fixtures/example-broken-schema-oas.ts';
 
 const client = createClient<NormalizeOAS<typeof brokenSchemaOas>>({});
 

@@ -1,4 +1,6 @@
-import { createRouter, Response, Type } from '../src/index.js';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { createRouter, Response, Type } from '../src/index.ts';
 
 describe('Router', () => {
   it('should have parsedUrl in Request object', async () => {
@@ -12,7 +14,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000/greetings/John');
     const json = await response.json();
-    expect(json.message).toBe('Hello /greetings/John!');
+    assert.equal(json.message, 'Hello /greetings/John!');
   });
   it('should process parameters in the path', async () => {
     const router = createRouter().route({
@@ -25,7 +27,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000/greetings/John');
     const json = await response.json();
-    expect(json.message).toBe('Hello John!');
+    assert.equal(json.message, 'Hello John!');
   });
   it('should decode parameters in the path', async () => {
     const router = createRouter().route({
@@ -38,7 +40,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000/greetings/John%20Doe');
     const json = await response.json();
-    expect(json.message).toBe('Hello John Doe!');
+    assert.equal(json.message, 'Hello John Doe!');
   });
   it('should process query parameters', async () => {
     const router = createRouter().route({
@@ -51,7 +53,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000/greetings?name=John');
     const json = await response.json();
-    expect(json.message).toBe('Hello John!');
+    assert.equal(json.message, 'Hello John!');
   });
 
   it('can pull route params from the basepath as well', async () => {
@@ -65,7 +67,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000/api/greetings/John');
     const json = await response.json();
-    expect(json.message).toBe('Hello John!');
+    assert.equal(json.message, 'Hello John!');
   });
 
   it('can handle nested routers', async () => {
@@ -88,9 +90,9 @@ describe('Router', () => {
       handler: nested,
     });
     const response = await router.fetch('http://localhost:3000/api/greetings/John');
-    expect(response.status).toBe(200);
+    assert.equal(response.status, 200);
     const json = await response.json();
-    expect(json.message).toBe('Hello John!');
+    assert.equal(json.message, 'Hello John!');
   });
 
   it('can get query params', async () => {
@@ -106,7 +108,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('https://foo.com/foo?cat=dog&foo=bar&foo=baz&missing=');
     const json = await response.json();
-    expect(json).toMatchObject({ cat: 'dog', foo: ['bar', 'baz'], missing: '' });
+    assert.partialDeepStrictEqual(json, { cat: 'dog', foo: ['bar', 'baz'], missing: '' });
   });
   it('supports "/" with base', async () => {
     const router = createRouter({
@@ -121,7 +123,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000/api');
     const json = await response.json();
-    expect(json.message).toBe('Hello Root!');
+    assert.equal(json.message, 'Hello Root!');
   });
   it('supports "/" without base', async () => {
     const router = createRouter().route({
@@ -134,7 +136,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000');
     const json = await response.json();
-    expect(json.message).toBe('Hello Root!');
+    assert.equal(json.message, 'Hello Root!');
   });
   it('supports "/" in the base', async () => {
     const router = createRouter({
@@ -149,7 +151,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000/greetings');
     const json = await response.json();
-    expect(json.message).toBe('Hello World!');
+    assert.equal(json.message, 'Hello World!');
   });
   it('supports "/" both in the base and in the route', async () => {
     const router = createRouter({
@@ -164,7 +166,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000');
     const json = await response.json();
-    expect(json.message).toBe('Hello World!');
+    assert.equal(json.message, 'Hello World!');
   });
   it('handles POST bodies', async () => {
     const router = createRouter().route({
@@ -182,7 +184,7 @@ describe('Router', () => {
       body: JSON.stringify({ name: 'John' }),
     });
     const json = await response.json();
-    expect(json.message).toBe('Hello John!');
+    assert.equal(json.message, 'Hello John!');
   });
   it('nested query parameters', async () => {
     const schema = Type.Object({
@@ -205,7 +207,7 @@ describe('Router', () => {
     });
     const response = await router.fetch('http://localhost:3000/nested_qs?foo[bar]=baz');
     const json = await response.json();
-    expect(json).toEqual({ foo: { bar: 'baz' } });
+    assert.deepEqual(json, { foo: { bar: 'baz' } });
   });
 
   describe('use() - router merging', () => {
@@ -217,9 +219,9 @@ describe('Router', () => {
       });
       const mainRouter = createRouter<any, {}>().use(usersRouter);
       const response = await mainRouter.fetch('http://localhost:3000/users');
-      expect(response.status).toBe(200);
+      assert.equal(response.status, 200);
       const json = await response.json();
-      expect(json.users).toEqual(['alice', 'bob']);
+      assert.deepEqual(json.users, ['alice', 'bob']);
     });
 
     it('merges a sub-router with a prefix', async () => {
@@ -230,9 +232,9 @@ describe('Router', () => {
       });
       const mainRouter = createRouter<any, {}>().use('/api', usersRouter);
       const response = await mainRouter.fetch('http://localhost:3000/api/users');
-      expect(response.status).toBe(200);
+      assert.equal(response.status, 200);
       const json = await response.json();
-      expect(json.users).toEqual(['alice', 'bob']);
+      assert.deepEqual(json.users, ['alice', 'bob']);
     });
 
     it('merges a sub-router that has its own base path', async () => {
@@ -243,9 +245,9 @@ describe('Router', () => {
       });
       const mainRouter = createRouter<any, {}>().use(usersRouter);
       const response = await mainRouter.fetch('http://localhost:3000/users/42');
-      expect(response.status).toBe(200);
+      assert.equal(response.status, 200);
       const json = await response.json();
-      expect(json.id).toBe('42');
+      assert.equal(json.id, '42');
     });
 
     it('merges multiple sub-routers', async () => {
@@ -261,11 +263,11 @@ describe('Router', () => {
       });
       const mainRouter = createRouter<any, {}>().use(usersRouter).use(postsRouter);
       const usersResponse = await mainRouter.fetch('http://localhost:3000/users');
-      expect(usersResponse.status).toBe(200);
-      expect(await usersResponse.json()).toEqual({ resource: 'users' });
+      assert.equal(usersResponse.status, 200);
+      assert.deepEqual(await usersResponse.json(), { resource: 'users' });
       const postsResponse = await mainRouter.fetch('http://localhost:3000/posts');
-      expect(postsResponse.status).toBe(200);
-      expect(await postsResponse.json()).toEqual({ resource: 'posts' });
+      assert.equal(postsResponse.status, 200);
+      assert.deepEqual(await postsResponse.json(), { resource: 'posts' });
     });
 
     it('merges sub-router with prefix and route params', async () => {
@@ -276,9 +278,9 @@ describe('Router', () => {
       });
       const mainRouter = createRouter<any, {}>().use('/items', itemsRouter);
       const response = await mainRouter.fetch('http://localhost:3000/items/99');
-      expect(response.status).toBe(200);
+      assert.equal(response.status, 200);
       const json = await response.json();
-      expect(json.id).toBe('99');
+      assert.equal(json.id, '99');
     });
 
     it('does not register sub-router internal routes in merged router', async () => {
@@ -292,12 +294,12 @@ describe('Router', () => {
       const mainRouter = createRouter<any, {}>().use('/sub', subRouter);
       // The sub-router's internal /openapi.json should NOT be re-registered in the merged router
       const mergedPaths = mainRouter.__routes.map((r: any) => r.path);
-      expect(mergedPaths).not.toContain('/sub/openapi.json');
+      assert.equal(mergedPaths.includes('/sub/openapi.json'), false);
       // The user-defined route should be in __routes with the prefix applied
-      expect(mergedPaths).toContain('/sub/hello');
+      assert.equal(mergedPaths.includes('/sub/hello'), true);
       // The merged route should be accessible
       const helloResponse = await mainRouter.fetch('http://localhost:3000/sub/hello');
-      expect(helloResponse.status).toBe(200);
+      assert.equal(helloResponse.status, 200);
     });
 
     it('handles transitive use() - router merged into another merged router', async () => {
@@ -310,9 +312,9 @@ describe('Router', () => {
       const topRouter = createRouter<any, {}>({ landingPage: false }).use('/top', midRouter);
 
       const response = await topRouter.fetch('http://localhost:3000/top/mid/deep');
-      expect(response.status).toBe(200);
+      assert.equal(response.status, 200);
       const json = await response.json();
-      expect(json).toEqual({ level: 'deep' });
+      assert.deepEqual(json, { level: 'deep' });
     });
   });
 });

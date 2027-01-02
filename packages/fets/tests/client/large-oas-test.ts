@@ -1,5 +1,5 @@
-import { createClient, type NormalizeOAS } from '../../src';
-import oas from './fixtures/large-oas';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import oas from './fixtures/large-oas.ts';
 
 export const client = createClient<NormalizeOAS<typeof oas>>({
   endpoint: 'http://localhost:3000/api',

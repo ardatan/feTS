@@ -1,13 +1,13 @@
-import { Response } from '../Response.js';
-import swaggerUiHtml from '../swagger-ui-html.js';
-import { HTTPMethod, StatusCode } from '../typed-fetch.js';
-import {
+import { Response } from '../Response.ts';
+import swaggerUiHtml from '../swagger-ui-html.ts';
+import type { HTTPMethod, StatusCode } from '../typed-fetch.ts';
+import type {
   OpenAPIDocument,
   OpenAPIOperationObject,
   OpenAPIPathObject,
   RouterComponentsBase,
   RouterPlugin,
-} from '../types.js';
+} from '../types.ts';
 
 const OPTIONAL_KIND = Symbol.for('TypeBox.Optional');
 

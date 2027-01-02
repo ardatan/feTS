@@ -1,5 +1,5 @@
-import { createClient, OASModel, OASOutput, type NormalizeOAS } from 'fets';
-import type workflowOAS from './fixtures/example-mutual-circular-ref-oas';
+import { createClient, type NormalizeOAS, type OASModel, type OASOutput } from '../../src/index.ts';
+import type workflowOAS from './fixtures/example-mutual-circular-ref-oas.ts';
 
 // This resolves mutual circular reference (Template → DAGTemplate → DAGTask → Template)
 type NormalizedOAS = NormalizeOAS<typeof workflowOAS>;

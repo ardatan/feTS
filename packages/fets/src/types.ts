@@ -11,18 +11,18 @@ import type {
   ServerAdapterPlugin,
   ServerAdapterRequestHandler,
 } from '@whatwg-node/server';
-import type { ClientTypedResponsePromise } from './client/clientResponse.js';
-import type { ClientRequestInit } from './client/types.js';
-import type { SwaggerUIOpts } from './plugins/openapi.js';
+import type { ClientTypedResponsePromise } from './client/clientResponse.ts';
+import type { ClientRequestInit } from './client/types.ts';
+import type { SwaggerUIOpts } from './plugins/openapi.ts';
 import type {
   HTTPMethod,
   StatusCode,
   TypedRequest,
   TypedResponse,
   TypedResponseWithJSONStatusMap,
-} from './typed-fetch.js';
+} from './typed-fetch.ts';
 
-export { TypedRequest as RouterRequest };
+export type { TypedRequest as RouterRequest };
 
 export type Simplify<T> = { [KeyType in keyof T]: Simplify<T[KeyType]> } & {};
 

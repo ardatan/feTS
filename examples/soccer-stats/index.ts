@@ -1,4 +1,4 @@
-import { createClient, OASModel, type NormalizeOAS } from 'fets';
+import { createClient, type NormalizeOAS, type OASModel } from 'fets';
 import type swagger from './soccer-stats-swagger';
 
 type NormalizedOAS = NormalizeOAS<typeof swagger>;

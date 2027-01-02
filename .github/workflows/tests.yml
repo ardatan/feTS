@@ -43,19 +43,12 @@ jobs:
         uses: the-guild-org/shared-config/setup@v1
         with:
           node-version: ${{ matrix.node-version }}
-      - name: Cache Jest
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .cache/jest
-          key: ${{ runner.os }}-${{matrix.node-version}}-jest-${{ hashFiles('yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-${{matrix.node-version}}-jest-
       - name: Test
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4
         with:
           timeout_minutes: 10
           max_attempts: 5
-          command: npm run test --ci
+          command: npm run test
 
   integration:
     name: integration / node ${{matrix.node-version}}
@@ -71,17 +64,10 @@ jobs:
         uses: the-guild-org/shared-config/setup@v1
         with:
           node-version: ${{ matrix.node-version }}
-      - name: Cache Jest
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .cache/jest
-          key: ${{ runner.os }}-${{matrix.node-version}}-jest-${{ hashFiles('yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-${{matrix.node-version}}-jest-
       - name: Build Packages
         run: npm run build
       - name: Test
-        run: npm run test:integration --ci
+        run: npm run test:integration
         env:
           CI: true
   esm:

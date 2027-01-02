@@ -1,4 +1,4 @@
-import { OASModel, type DirectType, type NormalizeOAS } from 'fets';
+import type { DirectType, NormalizeOAS, OASModel } from '../../src/index.ts';
 
 // OpenAPI 3.0 nullable $ref idiom. NormalizeOAS stamps `$id` onto the resolved
 // Address, but Stage is not recursive — FromSchema must not fall back to DirectType.

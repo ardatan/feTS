@@ -1,4 +1,6 @@
-import { createClient, createRouter, Response } from 'fets';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { createClient, createRouter, Response } from '../../src/index.ts';
 
 describe('Client Global Params', () => {
   it('should pass global params', async () => {
@@ -26,10 +28,10 @@ describe('Client Global Params', () => {
 
     const res = await client['/test'].get();
 
-    expect(res.status).toBe(200);
+    assert.equal(res.status, 200);
     const data = await res.json();
-    expect(data.headers['x-api-key']).toBe('123');
-    expect(data.query['foo']).toBe('bar');
+    assert.equal(data.headers['x-api-key'], '123');
+    assert.equal(data.query['foo'], 'bar');
   });
 
   it('should apply RequestInit fields from globalParams', async () => {
@@ -52,7 +54,7 @@ describe('Client Global Params', () => {
 
     await client['/test'].get();
 
-    expect(seenCredentials).toBe('include');
+    assert.equal(seenCredentials, 'include');
   });
 
   it('should let per-request RequestInit override globalParams', async () => {
@@ -77,6 +79,6 @@ describe('Client Global Params', () => {
       credentials: 'omit',
     });
 
-    expect(seenCredentials).toBe('omit');
+    assert.equal(seenCredentials, 'omit');
   });
 });

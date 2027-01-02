@@ -1,3 +1,3 @@
-export * from './createClient.js';
-export * from './types.js';
-export * from './plugins/useClientCookieStore.js';
+export * from './createClient.ts';
+export type * from './types.ts';
+export * from './plugins/useClientCookieStore.ts';

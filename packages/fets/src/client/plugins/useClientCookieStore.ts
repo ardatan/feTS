@@ -1,6 +1,6 @@
-import { CookieListItem, CookieStore, parse } from '@whatwg-node/cookie-store';
+import { CookieStore, parse, type CookieListItem } from '@whatwg-node/cookie-store';
 import { Headers } from '@whatwg-node/fetch';
-import { ClientPlugin } from '../types';
+import type { ClientPlugin } from '../types.ts';
 
 export function useClientCookieStore(cookieStore: CookieStore): ClientPlugin {
   return {

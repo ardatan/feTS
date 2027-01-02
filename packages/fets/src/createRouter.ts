@@ -1,12 +1,12 @@
 import { parse as qsParse } from 'qs';
 import * as DefaultFetchAPI from '@whatwg-node/fetch';
 import { createServerAdapter, isPromise, useErrorHandling } from '@whatwg-node/server';
-import landingPageRaw from './landing-page-html.js';
-import { useDefineRoutes } from './plugins/define-routes.js';
-import { useOpenAPI } from './plugins/openapi.js';
-import { useTypeBox } from './plugins/typebox.js';
-import { EMPTY_OBJECT } from './plugins/utils.js';
-import { HTTPMethod, TypedRequest, TypedResponse } from './typed-fetch.js';
+import landingPageRaw from './landing-page-html.ts';
+import { useDefineRoutes } from './plugins/define-routes.ts';
+import { useOpenAPI } from './plugins/openapi.ts';
+import { useTypeBox } from './plugins/typebox.ts';
+import { EMPTY_OBJECT } from './plugins/utils.ts';
+import type { HTTPMethod, TypedRequest, TypedResponse } from './typed-fetch.ts';
 import type {
   OnRouteHandleHook,
   OnRouteHook,
@@ -21,8 +21,8 @@ import type {
   RouterSDK,
   RouteSchemas,
   RouteWithSchemasOpts,
-} from './types.js';
-import { asyncIterationUntilReturn } from './utils.js';
+} from './types.ts';
+import { asyncIterationUntilReturn } from './utils.ts';
 
 export function createRouterBase(
   {

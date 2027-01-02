@@ -1,5 +1,5 @@
-import { HTTPMethod } from '../typed-fetch';
-import { RouterComponentsBase, RouterPlugin } from '../types';
+import type { HTTPMethod } from '../typed-fetch.ts';
+import type { RouterComponentsBase, RouterPlugin } from '../types.ts';
 
 const HTTP_METHODS: HTTPMethod[] = [
   'GET',

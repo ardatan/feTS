@@ -1,6 +1,8 @@
-import { createClient, type NormalizeOAS } from 'fets';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import { Request, Response } from '@whatwg-node/fetch';
-import type exampleOAS from './fixtures/example-oas';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import type exampleOAS from './fixtures/example-oas.ts';
 
 type NormalizedOAS = NormalizeOAS<typeof exampleOAS>;
 
@@ -81,7 +83,7 @@ describe('Client path parameter encoding', () => {
       },
     });
     const resJson = (await response.json()) as { url: string };
-    expect(resJson.url).toBe('https://example.com/todo/hello%20world');
+    assert.equal(resJson.url, 'https://example.com/todo/hello%20world');
   });
 
   it('should encode slash characters in path params', async () => {
@@ -91,7 +93,7 @@ describe('Client path parameter encoding', () => {
       },
     });
     const resJson = (await response.json()) as { url: string };
-    expect(resJson.url).toBe('https://example.com/todo/foo%2Fbar');
+    assert.equal(resJson.url, 'https://example.com/todo/foo%2Fbar');
   });
 
   it('should encode query string injection characters in path params', async () => {
@@ -101,7 +103,7 @@ describe('Client path parameter encoding', () => {
       },
     });
     const resJson = (await response.json()) as { url: string };
-    expect(resJson.url).toBe('https://example.com/todo/id%3Fevil%3Dtrue');
+    assert.equal(resJson.url, 'https://example.com/todo/id%3Fevil%3Dtrue');
   });
 
   it('should not double-encode simple alphanumeric path params', async () => {
@@ -111,7 +113,7 @@ describe('Client path parameter encoding', () => {
       },
     });
     const resJson = (await response.json()) as { url: string };
-    expect(resJson.url).toBe('https://example.com/todo/abc123');
+    assert.equal(resJson.url, 'https://example.com/todo/abc123');
   });
 
   it('should encode unicode characters in path params', async () => {
@@ -121,7 +123,7 @@ describe('Client path parameter encoding', () => {
       },
     });
     const resJson = (await response.json()) as { url: string };
-    expect(resJson.url).toBe('https://example.com/todo/%E6%97%A5%E6%9C%AC%E8%AA%9E');
+    assert.equal(resJson.url, 'https://example.com/todo/%E6%97%A5%E6%9C%AC%E8%AA%9E');
   });
 
   it('should substitute falsy path params such as 0 and false', async () => {
@@ -132,7 +134,7 @@ describe('Client path parameter encoding', () => {
     await falsyClient['/flags/{enabled}'].get({ params: { enabled: false } });
     await falsyClient['/empty/{value}'].get({ params: { value: '' } });
 
-    expect(urls).toEqual([
+    assert.deepEqual(urls, [
       'https://example.com/users/0',
       'https://example.com/flags/false',
       'https://example.com/empty/',
@@ -148,7 +150,7 @@ describe('Client path parameter encoding', () => {
       params: { user: 'alice', 'user-id': '42' },
     });
 
-    expect(urls).toEqual(['https://example.com/items/9/5', 'https://example.com/items/42/alice']);
+    assert.deepEqual(urls, ['https://example.com/items/9/5', 'https://example.com/items/42/alice']);
   });
 
   it('should replace every occurrence of the same path param', async () => {
@@ -159,7 +161,7 @@ describe('Client path parameter encoding', () => {
     await braceClient['/orgs/{id}/members/{id}'].get({ params: { id: 1 } });
     await colonClient['/orgs/:id/members/:id'].get({ params: { id: 2 } });
 
-    expect(urls).toEqual([
+    assert.deepEqual(urls, [
       'https://example.com/orgs/1/members/1',
       'https://example.com/orgs/2/members/2',
     ]);

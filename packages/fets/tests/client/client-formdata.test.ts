@@ -1,6 +1,8 @@
-import { createClient, type NormalizeOAS } from 'fets';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import { File, Request, Response } from '@whatwg-node/fetch';
-import type clientFormDataOAS from './fixtures/example-formdata';
+import { createClient, type NormalizeOAS } from '../../src/index.ts';
+import type clientFormDataOAS from './fixtures/example-formdata.ts';
 
 describe('Client', () => {
   describe('POST', () => {
@@ -24,7 +26,7 @@ describe('Client', () => {
         },
       });
       const resJson = await response.json();
-      expect(resJson.formdata).toMatchObject({
+      assert.partialDeepStrictEqual(resJson.formdata, {
         boolean: 'true',
         number: '42',
       });
